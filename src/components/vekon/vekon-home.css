@@ -964,3 +964,7 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   .vh-hero .vh-mark--m.vh-scene{order:-1;margin:0 auto 1.2rem!important}
   .vh-medal--top{order:0;margin:26px auto 6px!important}
 }
+/* The scene at the top collapsed to 0 width inside the hero column: give it the full width. */
+@media (max-width:900px){
+  .vh-hero .vh-mark--m.vh-scene{width:100%!important;align-self:stretch!important}
+}
