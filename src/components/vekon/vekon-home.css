@@ -959,3 +959,8 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 /* The tag takes the light gray of the Life/Papers panels; a small relief
    keeps it readable on the page of the same gray. */
 .vh-body-tail{background:var(--sb,#e6e7eb)!important;box-shadow:3px 3px 7px var(--sd,#c3c6cd),-3px -3px 7px var(--sl,#fff)}
+/* Swap: the mountain scene opens the page; the maned wolf sits under the rule. */
+@media (max-width:900px){
+  .vh-hero .vh-mark--m.vh-scene{order:-1;margin:0 auto 1.2rem!important}
+  .vh-medal--top{order:0;margin:26px auto 6px!important}
+}

@@ -241,7 +241,7 @@ function useScrollReveal() {
     if (!("IntersectionObserver" in window)) return;
     const els = Array.from(
       document.querySelectorAll<HTMLElement>(
-        ".vekon-home .vh-projects, .vekon-home .vh-door, .vekon-home .vh-rule, .vekon-home .vh-flame, .vekon-home .vh-mark--m, .vekon-home .vh-seal",
+        ".vekon-home .vh-projects, .vekon-home .vh-door, .vekon-home .vh-rule, .vekon-home .vh-flame, .vekon-home .vh-medal--top, .vekon-home .vh-seal, .vekon-home .vh-scene",
       ),
     );
     const fold = window.innerHeight * 0.92;
@@ -257,9 +257,14 @@ function useScrollReveal() {
     );
     for (const el of els) {
       // Already on screen at load: leave it to the entrance animation.
-      if (el.getBoundingClientRect().top < fold) continue;
+      // (the scene at the top always plays its rise: sun, mountains, heron)
+      if (!el.classList.contains("vh-scene") && el.getBoundingClientRect().top < fold) continue;
       el.classList.add("vh-reveal");
-      io.observe(el);
+      if (el.classList.contains("vh-scene") && document.documentElement.hasAttribute("data-enter")) {
+        window.setTimeout(() => io.observe(el), 1300);
+      } else {
+        io.observe(el);
+      }
     }
     return () => io.disconnect();
   }, []);
@@ -339,12 +344,18 @@ export function VekonHome() {
               </ul>
             </div>
           </div>
-          {/* Mobile: the maned wolf at the top, with the clouds */}
-          <figure className="vh-medal vh-medal--emblem vh-medal--top vh-medal--wolf" aria-label="Maned wolf howling at a black sun">
-            <img className="vh-mcloud vh-mcloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" aria-hidden width={760} height={259} />
-            <img className="vh-mcloud vh-mcloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" aria-hidden width={640} height={297} />
-            {/* eslint-disable-next-line @next/next/no-img-element */}
-            <img className="vh-wolf" src={withBase("/vekon/wolf-sun-ink.webp")} alt="" width={760} height={760} loading="eager" draggable={false} />
+          {/* Mobile: a small scene at the top — the Living Ring as the sun,
+              half behind an ink mountain range, a heron flying across it. */}
+          <figure className="vh-mark vh-mark--m vh-scene" aria-hidden>
+            <div className="vh-scene__sky">
+              <span className="vh-mark__disc vh-scene__sun">
+                <LivingRingMark className="vh-mark__ring" />
+              </span>
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="vh-scene__mountains" src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img className="vh-scene__heron" src={withBase("/vekon/scene-heron.webp")} alt="" width={600} height={584} draggable={false} />
+            </div>
           </figure>
           <figure className="vh-mark">
             {/* Mobile: a band in the Papers color along the top of the panel,
@@ -476,18 +487,12 @@ export function VekonHome() {
         </svg>
       </div>
       <p className="vh-foot">Vekon · Memory · Personas</p>
-      {/* Mobile: a small scene under the rule — the Living Ring as the sun,
-          half behind an ink mountain range, a heron flying across it. */}
-      <figure className="vh-mark vh-mark--m vh-scene" aria-hidden>
-        <div className="vh-scene__sky">
-          <span className="vh-mark__disc vh-scene__sun">
-            <LivingRingMark className="vh-mark__ring" />
-          </span>
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="vh-scene__mountains" src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
-          {/* eslint-disable-next-line @next/next/no-img-element */}
-          <img className="vh-scene__heron" src={withBase("/vekon/scene-heron.webp")} alt="" width={600} height={584} draggable={false} />
-        </div>
+      {/* Mobile: the maned wolf with the clouds, under the rule */}
+      <figure className="vh-medal vh-medal--emblem vh-medal--top vh-medal--wolf" aria-label="Maned wolf howling at a black sun">
+        <img className="vh-mcloud vh-mcloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" aria-hidden width={760} height={259} />
+        <img className="vh-mcloud vh-mcloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" aria-hidden width={640} height={297} />
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img className="vh-wolf" src={withBase("/vekon/wolf-sun-ink.webp")} alt="" width={760} height={760} loading="eager" draggable={false} />
       </figure>
       {/* Mobile: the closing stamp */}
       <div className="vh-seal" aria-hidden>
