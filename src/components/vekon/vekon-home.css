@@ -968,3 +968,45 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 @media (max-width:900px){
   .vh-hero .vh-mark--m.vh-scene{width:100%!important;align-self:stretch!important}
 }
+/* ===== Mobile: no "About · Vekon" label; the projects as an alternative
+   café menu card — double-ruled paper, serif title, items with dotted
+   leaders and a price, italic descriptions, small buttons. ===== */
+.vh-menu-kicker,.vh-menu-line{display:none}
+@media (max-width:900px){
+  .vh-aboutlabel{display:none!important}
+
+  .vekon-home .vh-projects-panel{position:relative;margin:26px 2px 0!important;padding:26px 22px 24px!important;border-radius:22px!important;
+    background:var(--sb)!important;box-shadow:8px 8px 18px var(--sd),-8px -8px 18px var(--sl)!important}
+  .vekon-home .vh-projects-panel::before{content:"";position:absolute;inset:9px;border:1px solid rgba(31,42,107,.45);border-radius:15px;pointer-events:none;
+    box-shadow:inset 0 0 0 3px var(--sb),inset 0 0 0 4px rgba(31,42,107,.22)}
+  .vekon-home .vh-projects-box{display:block!important;text-align:center;margin:0 0 6px!important;padding:0!important}
+  .vh-menu-kicker{display:flex;justify-content:space-between;align-items:center;margin:0 4px 4px!important;
+    font-family:var(--mono);font-size:9.5px;letter-spacing:.24em;text-transform:uppercase;color:#1f2a6b;opacity:.7}
+  .vekon-home .vh-projects-box .vh-sun{margin:2px auto 6px!important;width:54px;height:54px}
+  .vekon-home .vh-projects-box .vh-projects{display:block!important;margin:0 auto!important;padding:0!important;background:none!important;box-shadow:none!important;
+    font-family:var(--font-serif),Georgia,serif!important;font-style:italic;font-size:27px!important;letter-spacing:0!important;text-transform:none!important;color:#1f2a6b!important}
+  .vekon-home .vh-projects-box .vh-projects .vh-dot{display:none!important}
+  .vekon-home .vh-projects-box .vh-projects-line{display:none!important}
+  .vekon-home .vh-projects-box::after{content:"✦";display:block;margin:8px auto 0;font-size:11px;color:#1f2a6b;opacity:.6;
+    background:linear-gradient(#1f2a6b,#1f2a6b) left 50%/38% 1px no-repeat,linear-gradient(#1f2a6b,#1f2a6b) right 50%/38% 1px no-repeat;opacity:.5}
+
+  /* items */
+  .vekon-home .vh-projects-panel .vh-doors{display:flex!important;flex-direction:column;gap:0!important;margin:0!important}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door{background:none!important;box-shadow:none!important;border-radius:0!important;overflow:visible!important;
+    padding:18px 4px 18px!important;text-align:left!important}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door + .vh-door{border-top:1px dashed rgba(31,42,107,.3)}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__head{display:block!important;padding:0!important;margin:0!important}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__icon{display:none!important}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__name{position:absolute!important;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__head>div{display:flex;flex-direction:column-reverse}
+  .vh-menu-line{display:flex;align-items:baseline;gap:8px;margin:0!important}
+  .vh-menu-line__name{font-family:var(--font-sans,inherit);font-weight:800;font-size:19px;letter-spacing:.12em;text-transform:uppercase;color:#1c1c20}
+  .vh-menu-line__dots{flex:1;min-width:20px;border-bottom:2px dotted rgba(31,42,107,.45);transform:translateY(-4px)}
+  .vh-menu-line__price{font-family:var(--font-serif),Georgia,serif;font-style:italic;font-size:16px;color:#1f2a6b}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__kind{margin:4px 0 0!important;color:#6a6d78!important;font-size:9.5px!important;letter-spacing:.22em!important}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__body{margin:10px 0 0!important;padding:0!important;text-align:left!important;
+    font-family:var(--font-serif),Georgia,serif;font-style:italic;font-size:15.5px;line-height:1.45;color:#3a3d46}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__body::before{display:none!important}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__actions{margin:12px 0 0!important;padding:0!important;justify-content:flex-start!important;gap:8px}
+  .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-btn{min-height:32px;padding:0 14px;font-size:10px}
+}

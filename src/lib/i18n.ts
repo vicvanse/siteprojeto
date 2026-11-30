@@ -152,6 +152,8 @@ export type MessageKey =
   | "home.papers.label"
   | "home.papers.body"
   | "home.seal"
+  | "home.free"
+  | "home.menu"
   | "home.papers.open"
   | "themes"
   | "references"
@@ -232,6 +234,8 @@ const en: Dictionary = {
   "home.papers.label": "Publisher",
   "home.papers.body": "Texts on anything worth your attention. Just read. Or don't, whatever.",
   "home.seal": "Keep what's worth keeping",
+  "home.free": "free",
+  "home.menu": "Menu",
   "home.papers.open": "Open Papers",
   "themes": "Themes",
   "references": "References",
@@ -373,6 +377,8 @@ const pt: Dictionary = {
   "home.papers.label": "Editora",
   "home.papers.body": "Textos sobre qualquer coisa que valha a atenção. Só lê. Ou não, tanto faz.",
   "home.seal": "Guarde o que vale a pena guardar",
+  "home.free": "grátis",
+  "home.menu": "Cardápio",
   "home.papers.open": "Abrir o Papers",
   "themes": "Temas",
   "references": "Referências",
@@ -556,6 +562,8 @@ const es: Dictionary = {
   "home.papers.label": "Editorial",
   "home.papers.body": "Textos sobre cualquier cosa que valga la atención. Solo lee. O no, da igual.",
   "home.seal": "Guarda lo que vale la pena guardar",
+  "home.free": "gratis",
+  "home.menu": "Carta",
   "home.papers.open": "Abrir Papers",
   "themes": "Temas",
   "references": "Referencias",
@@ -696,6 +704,8 @@ const de: Dictionary = {
   "home.papers.label": "Verlag",
   "home.papers.body": "Texte über alles, was die Aufmerksamkeit wert ist. Lies einfach. Oder nicht, ist auch egal.",
   "home.seal": "Bewahre, was es wert ist",
+  "home.free": "gratis",
+  "home.menu": "Karte",
   "home.papers.open": "Papers öffnen",
   "themes": "Themen",
   "references": "Referenzen",
@@ -836,6 +846,8 @@ const fr: Dictionary = {
   "home.papers.label": "Éditeur",
   "home.papers.body": "Des textes sur tout ce qui vaut l'attention. Lis, c'est tout. Ou pas, peu importe.",
   "home.seal": "Garde ce qui mérite d'être gardé",
+  "home.free": "gratuit",
+  "home.menu": "Carte",
   "home.papers.open": "Ouvrir Papers",
   "themes": "Thèmes",
   "references": "Références",
@@ -976,6 +988,8 @@ const it: Dictionary = {
   "home.papers.label": "Editore",
   "home.papers.body": "Testi su qualsiasi cosa valga l'attenzione. Leggi e basta. O no, fa lo stesso.",
   "home.seal": "Conserva ciò che vale la pena conservare",
+  "home.free": "gratis",
+  "home.menu": "Menù",
   "home.papers.open": "Apri Papers",
   "themes": "Temi",
   "references": "Riferimenti",
@@ -1116,6 +1130,8 @@ const ja: Dictionary = {
   "home.papers.label": "出版",
   "home.papers.body": "注目に値するものなら、なんでも書いた文章。とにかく読んで。読まなくても、別にいい。",
   "home.seal": "残す価値のあるものを、残そう",
+  "home.free": "無料",
+  "home.menu": "メニュー",
   "home.papers.open": "Papers を開く",
   "themes": "テーマ",
   "references": "参照",
@@ -1256,6 +1272,8 @@ const ko: Dictionary = {
   "home.papers.label": "출판",
   "home.papers.body": "주목할 만한 것이라면 무엇이든 다룬 글. 그냥 읽어요. 아니면 말고요.",
   "home.seal": "간직할 만한 것을 간직하세요",
+  "home.free": "무료",
+  "home.menu": "메뉴",
   "home.papers.open": "Papers 열기",
   "themes": "테마",
   "references": "참고 문헌",
@@ -1396,6 +1414,8 @@ const zhCN: Dictionary = {
   "home.papers.label": "出版",
   "home.papers.body": "关于任何值得关注之事的文字。读就是了。不读也无所谓。",
   "home.seal": "留住值得留住的",
+  "home.free": "免费",
+  "home.menu": "菜单",
   "home.papers.open": "打开 Papers",
   "themes": "主题",
   "references": "参考",
@@ -1536,6 +1556,8 @@ const zhTW: Dictionary = {
   "home.papers.label": "出版",
   "home.papers.body": "關於任何值得關注之事的文字。讀就是了。不讀也無所謂。",
   "home.seal": "留住值得留住的",
+  "home.free": "免費",
+  "home.menu": "菜單",
   "home.papers.open": "開啟 Papers",
   "themes": "主題",
   "references": "參考",

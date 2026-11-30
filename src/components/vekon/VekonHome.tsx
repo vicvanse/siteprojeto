@@ -404,6 +404,12 @@ export function VekonHome() {
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="vh-sun__f vh-sun__f--5" src={withBase("/vekon/sun-ink-5.webp")} alt="" width={300} height={300} draggable={false} />
           </span>
+          {/* Mobile: the projects as a café menu card */}
+          <p className="vh-menu-kicker" aria-hidden>
+            <span>Nº 001</span>
+            <span>{t("home.menu")}</span>
+            <span>2026</span>
+          </p>
           <p className="vh-projects">
             <span className="vh-dot" aria-hidden />
             {t("home.projects")}
@@ -431,6 +437,11 @@ export function VekonHome() {
                 <h2 className="vh-door__name">
                   <span>Vekon:</span> Life
                 </h2>
+                <p className="vh-menu-line" aria-hidden>
+                  <span className="vh-menu-line__name">Life</span>
+                  <span className="vh-menu-line__dots" />
+                  <span className="vh-menu-line__price">{t("home.free")}</span>
+                </p>
               </div>
             </div>
             <p className="vh-door__body">{t("home.life.body")}</p>
@@ -463,6 +474,11 @@ export function VekonHome() {
                 <h2 className="vh-door__name">
                   <span>Vekon:</span> Papers
                 </h2>
+                <p className="vh-menu-line" aria-hidden>
+                  <span className="vh-menu-line__name">Papers</span>
+                  <span className="vh-menu-line__dots" />
+                  <span className="vh-menu-line__price">{t("home.free")}</span>
+                </p>
               </div>
             </div>
             <p className="vh-door__body">{t("home.papers.body")}</p>
