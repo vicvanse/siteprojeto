@@ -1,0 +1,71 @@
+/* =====================================================================
+   Vekon home — Japanese layer (preview). Mobile only (≤900px).
+   Washi paper instead of relief, sumi ink + ai-iro indigo + one shu red,
+   thin rules, generous space (ma), a hanko seal, vertical captions.
+   ===================================================================== */
+.vh-hanko,.vh-scene__cap{display:none}
+
+@media (max-width:900px){
+  html:has(.vh-jp),html:has(.vh-jp) body{background:#f3efe6!important}
+  html:has(.vh-jp) body{background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='220' height='220'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.85' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .35 0 0 0 0 .3 0 0 0 0 .22 0 0 0 .07 0'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E")!important}
+
+  .vekon-home.vh-jp{--sb:#f3efe6;--sd:transparent;--sl:transparent;--ink:#1b1b1d;--ai:#1f2a6b;--shu:#c0392b;color:var(--ink)}
+
+  /* no relief anywhere */
+  .vekon-home.vh-jp *,.vekon-home.vh-jp *::before{box-shadow:none!important}
+
+  /* header: a quiet line, VEKON small, a red seal on the right */
+  .vekon-home.vh-jp .vh-bar{background:transparent!important;border-radius:0!important;border-bottom:1px solid rgba(31,42,107,.28)!important;margin:-16px 0 26px!important;min-height:56px!important}
+  .vekon-home.vh-jp .vh-bar *{background-color:transparent!important}
+  .vekon-home.vh-jp .vh-bar .vh-bar__name,.vekon-home.vh-jp .vh-bar a,.vekon-home.vh-jp .vh-bar [class*="pill"]{border:0!important}
+  .vekon-home.vh-jp .vh-toplang *{border:0!important;color:var(--ai)!important;font-family:var(--mono)!important;letter-spacing:.2em}
+  .vh-jp .vh-hanko{display:inline-grid;place-items:center;writing-mode:vertical-rl;background:var(--shu)!important;color:#f8efe6;
+    font-family:var(--font-serif),"Hiragino Mincho ProN","Yu Mincho",serif;font-weight:600;letter-spacing:.08em;line-height:1;border-radius:3px;
+    box-shadow:inset 0 0 0 2px rgba(248,239,230,.85),inset 0 0 0 3px var(--shu)!important}
+  .vh-jp .vh-hanko--bar{position:absolute;right:14px;top:50%;transform:translateY(-50%) rotate(2deg);width:30px;height:38px;font-size:12px;opacity:.92}
+
+  /* side captions, vertical */
+  .vekon-home.vh-jp .vh-side{display:block!important;position:absolute;top:120px;writing-mode:vertical-rl;font-family:var(--mono);font-size:8.5px;letter-spacing:.32em;color:var(--ai);opacity:.45}
+  .vekon-home.vh-jp .vh-side--left{left:-2px}
+  .vekon-home.vh-jp .vh-side--right{display:none!important}
+
+  /* about: sumi serif, lots of air */
+  .vekon-home.vh-jp .vh-hero__text{padding:8px 18px 0!important;text-align:center}
+  .vekon-home.vh-jp .vh-body-head{font-style:normal;font-weight:400;font-size:24px;line-height:1.42;color:var(--ink);letter-spacing:.005em}
+  .vekon-home.vh-jp .vh-body-tail{background:transparent!important;padding:0!important;margin:18px auto 0!important;font-family:var(--mono);font-size:10.5px!important;
+    letter-spacing:.32em;text-transform:uppercase;color:var(--ai)!important}
+  .vekon-home.vh-jp .vh-body-tail::before,.vekon-home.vh-jp .vh-body-tail::after{content:"—";margin:0 .7em;opacity:.6}
+
+  /* the mountain scene as a framed print with a vertical caption */
+  .vekon-home.vh-jp .vh-hero .vh-mark--m.vh-scene{position:relative;margin:34px 6px 0!important;padding:10px!important;border:1px solid rgba(31,42,107,.55)!important;
+    outline:1px solid rgba(31,42,107,.22);outline-offset:4px;background:#f6f2ea!important;overflow:hidden!important;width:auto!important}
+  .vekon-home.vh-jp .vh-scene__sky{max-width:none!important;background:#f6f2ea}
+  .vekon-home.vh-jp .vh-scene .vh-scene__sun{background:#efe9dd!important}
+  .vh-jp .vh-scene__cap{display:block;position:absolute;z-index:4;right:10px;top:12px;writing-mode:vertical-rl;font-family:var(--mono);font-size:8.5px;letter-spacing:.34em;color:var(--ai);opacity:.7}
+
+  /* projects: a tea-house menu, flat paper, numbered 一 / 二 */
+  .vekon-home.vh-jp .vh-projects-panel{background:#f6f2ea!important;border-radius:2px!important;margin-top:40px!important}
+  .vekon-home.vh-jp .vh-projects-panel::before{inset:7px;border-radius:0;border-color:rgba(31,42,107,.5);box-shadow:inset 0 0 0 3px #f6f2ea,inset 0 0 0 4px rgba(31,42,107,.25)!important}
+  .vekon-home.vh-jp .vh-projects-box .vh-projects{font-style:normal!important;font-size:26px!important;color:var(--ink)!important;letter-spacing:.04em!important}
+  .vekon-home.vh-jp .vh-menu-line__name{font-family:var(--font-serif),serif;font-weight:500;letter-spacing:.18em}
+  .vekon-home.vh-jp .vh-doors .vh-door:nth-child(1) .vh-menu-line::before,
+  .vekon-home.vh-jp .vh-doors .vh-door:nth-child(2) .vh-menu-line::before{font-family:var(--font-serif),"Hiragino Mincho ProN","Yu Mincho",serif;font-size:16px;color:var(--shu);margin-right:2px}
+  .vekon-home.vh-jp .vh-doors .vh-door:nth-child(1) .vh-menu-line::before{content:"一"}
+  .vekon-home.vh-jp .vh-doors .vh-door:nth-child(2) .vh-menu-line::before{content:"二"}
+  .vekon-home.vh-jp .vh-menu-line__dots{border-bottom:1px dotted rgba(31,42,107,.55)}
+  .vekon-home.vh-jp .vh-door__body{font-style:normal!important;color:#3b3b40!important}
+  .vekon-home.vh-jp .vh-btn{border-radius:2px!important}
+  .vekon-home.vh-jp .vh-btn--dark{background:var(--ink)!important;color:#f3efe6!important}
+  .vekon-home.vh-jp .vh-btn--soft{background:transparent!important;border:1px solid rgba(31,42,107,.5)!important;color:var(--ai)!important}
+
+  /* rule, wolf, flame: flat */
+  .vekon-home.vh-jp .vh-rule{margin-top:44px!important}
+  .vekon-home.vh-jp .vh-flame{background:transparent!important}
+
+  /* closing: the seal stamped */
+  .vekon-home.vh-jp .vh-seal{margin-top:26px!important}
+  .vh-jp .vh-hanko--end{width:46px;height:58px;font-size:17px;margin:0 auto 14px;transform:rotate(-3deg)}
+  .vekon-home.vh-jp .vh-seal.vh-reveal .vh-hanko--end{opacity:0;transform:scale(1.5) rotate(-12deg);transition:opacity .25s ease .2s,transform .35s cubic-bezier(.3,1.6,.5,1) .2s}
+  .vekon-home.vh-jp .vh-seal.vh-reveal.is-in .vh-hanko--end{opacity:.95;transform:rotate(-3deg)}
+  .vekon-home.vh-jp .vh-seal__main{font-variant:normal;font-style:normal;letter-spacing:.06em;color:var(--ink)}
+}
