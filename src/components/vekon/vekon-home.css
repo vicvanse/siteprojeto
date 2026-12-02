@@ -1023,3 +1023,8 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
     background:var(--sb)!important;box-shadow:none!important;overflow:hidden!important;width:auto!important}
   .vekon-home .vh-scene__sky{max-width:none!important}
 }
+/* Mobile: the kicker now reads "Our projects"; drop the big duplicate title. */
+@media (max-width:900px){
+  .vekon-home .vh-projects-box .vh-projects{display:none!important}
+  .vh-menu-kicker{margin-bottom:8px!important}
+}

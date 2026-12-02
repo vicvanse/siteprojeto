@@ -407,7 +407,7 @@ export function VekonHome() {
           {/* Mobile: the projects as a café menu card */}
           <p className="vh-menu-kicker" aria-hidden>
             <span>Nº 001</span>
-            <span>{t("home.menu")}</span>
+            <span>{t("home.projects")}</span>
             <span>2026</span>
           </p>
           <p className="vh-projects">
