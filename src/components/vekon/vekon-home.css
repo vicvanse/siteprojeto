@@ -1015,3 +1015,11 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   .vh-hero .vh-mark--m.vh-scene{order:1!important;margin:22px auto 0!important}
   .vh-hero .vh-hero__text{order:0}
 }
+/* Mobile: the mountain scene framed like a print (kept from the Japanese
+   preview), on the usual gray. */
+@media (max-width:900px){
+  .vekon-home .vh-hero .vh-mark--m.vh-scene{position:relative;margin:34px 6px 0!important;padding:10px!important;
+    border:1px solid rgba(31,42,107,.55)!important;outline:1px solid rgba(31,42,107,.22);outline-offset:4px;
+    background:var(--sb)!important;box-shadow:none!important;overflow:hidden!important;width:auto!important}
+  .vekon-home .vh-scene__sky{max-width:none!important}
+}

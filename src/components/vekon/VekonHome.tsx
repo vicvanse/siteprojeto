@@ -8,7 +8,6 @@ import { ACCENT_PALETTES, ACCENT_ORDER, type AccentHue } from "@/lib/accent";
 import { LivingRingMark } from "@/components/label/LivingRingMark";
 import { useAccent } from "@/components/AccentProvider";
 import "./vekon-home.css";
-import "./vekon-jp.css";
 
 /*
  * Links into Vekon Life (/landing, /auth/login) leave this app, so they are
@@ -281,7 +280,7 @@ export function VekonHome() {
 
   return (
     <div
-      className="vekon-home vh-jp"
+      className="vekon-home"
       style={
         {
           ...(doorColors ? { ["--door-a" as string]: doorColors[0], ["--door-b" as string]: doorColors[1] } : {}),
@@ -305,8 +304,6 @@ export function VekonHome() {
           <ColorDot />
         </span>
         <TodayLine />
-        {/* JP: a red seal in the header corner */}
-        <span className="vh-hanko vh-hanko--bar" aria-hidden>記憶</span>
         <span className="vh-logo" aria-hidden />
         <div className="vh-bar__end">
           <span className="vh-bar__name">Vekon</span>
@@ -350,8 +347,7 @@ export function VekonHome() {
           {/* Mobile: a small scene at the top — the Living Ring as the sun,
               half behind an ink mountain range, a heron flying across it. */}
           <figure className="vh-mark vh-mark--m vh-scene" aria-hidden>
-            <span className="vh-scene__cap" aria-hidden>VEKON · 記憶 · 一</span>
-        <div className="vh-scene__sky">
+            <div className="vh-scene__sky">
               <span className="vh-mark__disc vh-scene__sun">
                 <LivingRingMark className="vh-mark__ring" />
               </span>
@@ -516,7 +512,6 @@ export function VekonHome() {
       </figure>
       {/* Mobile: the closing stamp */}
       <div className="vh-seal" aria-hidden>
-        <span className="vh-hanko vh-hanko--end">記憶</span>
         <p className="vh-seal__main">{t("home.seal")}</p>
         <p className="vh-seal__sub">© Vekon</p>
       </div>
