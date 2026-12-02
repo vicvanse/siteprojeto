@@ -86,7 +86,7 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
         <PanelHud artifact={artifact} />
         <p className="viewport__id">
           <span className="object-id-pill">
-            {t("object")} / {artifact.number}
+            Papers / {artifact.number}
           </span>
         </p>
 

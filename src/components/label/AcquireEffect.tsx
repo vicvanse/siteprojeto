@@ -98,7 +98,7 @@ export function AcquireEffect() {
           ) : null}
         </div>
         <p className="acquire__kicker">
-          {t("object")} / {item.number}
+          Papers / {item.number}
         </p>
         <p className="acquire__title">{item.title}</p>
         {subKey ? <p className="acquire__sub">{t(subKey)}</p> : null}
