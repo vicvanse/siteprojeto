@@ -1037,3 +1037,17 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 @media (max-width:900px) and (prefers-reduced-motion:no-preference){
   .vh-door--films .vh-btn--dark{--door:var(--door-a,#151515);animation:vh-door-tint 10s ease-in-out 2.5s infinite}
 }
+
+/* Desktop: three doors, so each card is a bit smaller — narrower column,
+   tighter padding and gaps, smaller emblem, name and buttons. */
+@media (min-width:901px) and (min-height:720px){
+  .vekon-home{grid-template-columns:minmax(0,2.35fr) minmax(0,.8fr)}
+  .vh-doors{gap:clamp(10px,1.6vh,16px)!important}
+  .vh-door{padding:clamp(12px,1.5vh,15px)!important;row-gap:7px!important;column-gap:12px!important;border-radius:22px!important}
+  .vh-door__well{height:clamp(44px,6vh,52px)!important;width:clamp(44px,6vh,52px)!important;border-radius:14px!important}
+  .vh-door__name{font-size:clamp(1.05rem,2.1vh,1.2rem)!important}
+  .vh-door__kind{font-size:9px!important}
+  .vh-door__body{font-size:clamp(12.5px,1.45vh,13.5px)!important;line-height:1.5!important}
+  .vh-door .vh-btn{min-height:34px!important;padding:0 .85rem!important;font-size:10px!important}
+  .vh-door__actions{gap:6px!important}
+}
