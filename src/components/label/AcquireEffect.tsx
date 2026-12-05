@@ -3,7 +3,7 @@
 import { useEffect, useRef, useState } from "react";
 import type { Artifact } from "@/data/artifacts";
 import { useLanguage } from "@/components/LanguageProvider";
-import { artifactSubtitleKey } from "@/lib/i18n";
+import { artifactSubtitleKey, localizedTitle } from "@/lib/i18n";
 
 /** Fire after a free GET (signed in) or a confirmed purchase. */
 export function announceAcquired(artifact: Artifact) {
@@ -100,7 +100,7 @@ export function AcquireEffect() {
         <p className="acquire__kicker">
           Papers / {item.number}
         </p>
-        <p className="acquire__title">{item.title}</p>
+        <p className="acquire__title">{localizedTitle(t, item)}</p>
         {subKey ? <p className="acquire__sub">{t(subKey)}</p> : null}
         <p className="acquire__stamp">
           <span>{t("acquire.title")}</span>

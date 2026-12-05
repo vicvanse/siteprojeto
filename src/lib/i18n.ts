@@ -127,6 +127,7 @@ export type MessageKey =
   | "access.rateLimited"
   | "access.sendFailed"
   | "subtitle.009"
+  | "title.009"
   | "banner.009"
   | "kind.essay"
   | "kind.booklet"
@@ -212,6 +213,7 @@ const en: Dictionary = {
   "access.googleLead": "Sign in with Google to keep your objects in one place, here and in Vekon Life.",
   "access.rateLimited": "Too many links requested. Please wait a few minutes and try again.",
   "access.sendFailed": "The link couldn't be sent. Please try again.",
+  "title.009": "FIRST THING",
   "subtitle.009": "WHAT REMAINS OF THE JOURNEY",
   "banner.009": "Pasture banner",
   "kind.essay": "Essay",
@@ -359,6 +361,7 @@ const pt: Dictionary = {
   "access.googleLead": "Entre com o Google para guardar seus objetos num só lugar, aqui e no Vekon Life.",
   "access.rateLimited": "Muitos links pedidos. Espere alguns minutos e tente de novo.",
   "access.sendFailed": "Não foi possível enviar o link. Tente de novo.",
+  "title.009": "PRIMEIRA COISA",
   "subtitle.009": "O QUE FICA DA JORNADA",
   "banner.009": "Banner do pasto",
   "kind.essay": "Ensaio",
@@ -548,6 +551,7 @@ const es: Dictionary = {
   "collection.yourObjects": "TUS OBJETOS",
   "collection.yours": "TU COLECCIÓN",
   "collection.yoursCount": "TU COLECCIÓN: {count} OBJETOS",
+  "title.009": "PRIMERA COSA",
   "subtitle.009": "LO QUE QUEDA DEL VIAJE",
   "banner.009": "Banner del prado",
   "kind.essay": "Ensayo",
@@ -694,6 +698,7 @@ const de: Dictionary = {
   "collection.yourObjects": "DEINE OBJEKTE",
   "collection.yours": "DEINE SAMMLUNG",
   "collection.yoursCount": "DEINE SAMMLUNG: {count} OBJEKTE",
+  "title.009": "DAS ERSTE",
   "subtitle.009": "WAS VON DER REISE BLEIBT",
   "banner.009": "Weide-Banner",
   "kind.essay": "Essay",
@@ -840,6 +845,7 @@ const fr: Dictionary = {
   "collection.yourObjects": "VOS OBJETS",
   "collection.yours": "VOTRE COLLECTION",
   "collection.yoursCount": "VOTRE COLLECTION : {count} OBJETS",
+  "title.009": "PREMIÈRE CHOSE",
   "subtitle.009": "CE QUI RESTE DU VOYAGE",
   "banner.009": "Bannière pâturage",
   "kind.essay": "Essai",
@@ -986,6 +992,7 @@ const it: Dictionary = {
   "collection.yourObjects": "I TUOI OGGETTI",
   "collection.yours": "LA TUA COLLEZIONE",
   "collection.yoursCount": "LA TUA COLLEZIONE: {count} OGGETTI",
+  "title.009": "PRIMA COSA",
   "subtitle.009": "CIÒ CHE RESTA DEL VIAGGIO",
   "banner.009": "Banner del pascolo",
   "kind.essay": "Saggio",
@@ -1132,6 +1139,7 @@ const ja: Dictionary = {
   "collection.yourObjects": "あなたのオブジェクト",
   "collection.yours": "あなたのコレクション",
   "collection.yoursCount": "あなたのコレクション：{count} オブジェクト",
+  "title.009": "最初のこと",
   "subtitle.009": "旅に残るもの",
   "banner.009": "牧草地のバナー",
   "kind.essay": "エッセイ",
@@ -1278,6 +1286,7 @@ const ko: Dictionary = {
   "collection.yourObjects": "나의 오브젝트",
   "collection.yours": "나의 컬렉션",
   "collection.yoursCount": "나의 컬렉션: {count} 오브젝트",
+  "title.009": "첫 번째 것",
   "subtitle.009": "여정에 남는 것",
   "banner.009": "목초지 배너",
   "kind.essay": "에세이",
@@ -1424,6 +1433,7 @@ const zhCN: Dictionary = {
   "collection.yourObjects": "你的物件",
   "collection.yours": "你的收藏",
   "collection.yoursCount": "你的收藏：{count} 件物件",
+  "title.009": "第一件事",
   "subtitle.009": "旅程留下的",
   "banner.009": "牧场横幅",
   "kind.essay": "随笔",
@@ -1570,6 +1580,7 @@ const zhTW: Dictionary = {
   "collection.yourObjects": "你的物件",
   "collection.yours": "你的收藏",
   "collection.yoursCount": "你的收藏：{count} 件物件",
+  "title.009": "第一件事",
   "subtitle.009": "旅程留下的",
   "banner.009": "牧場橫幅",
   "kind.essay": "隨筆",
@@ -1695,6 +1706,21 @@ export function translate(
     }
   }
   return text;
+}
+
+/** Object title in the reader's language, when the object has one (else null). */
+export function artifactTitleKey(id: string): MessageKey | null {
+  const key = `title.${id}` as MessageKey;
+  return key in DICTIONARIES.en ? key : null;
+}
+
+/** The title to show: translated when the object has one, else its own. */
+export function localizedTitle(
+  t: (key: MessageKey) => string,
+  artifact: { id: string; title: string },
+): string {
+  const key = artifactTitleKey(artifact.id);
+  return key ? t(key) : artifact.title;
 }
 
 export function artifactSubtitleKey(id: string): MessageKey | null {

@@ -5,11 +5,10 @@ import type { Artifact, ArtifactLang } from "@/data/artifacts";
 import {
   downloadActionLabel,
   openActionLabel,
-  relatedBanner,
 } from "@/data/artifacts";
 import { useAccess } from "@/components/AccessProvider";
 import { useLanguage } from "@/components/LanguageProvider";
-import { artifactDescriptionKey, artifactSubtitleKey, kindKey } from "@/lib/i18n";
+import { artifactDescriptionKey, artifactSubtitleKey, kindKey, localizedTitle } from "@/lib/i18n";
 import { formatAcquiredStamp, personalCopy } from "@/lib/personal-copy";
 import { ArtifactFrame } from "./ArtifactFrame";
 import { ArtworkCover } from "./ArtworkCover";
@@ -50,10 +49,6 @@ export function OwnedObject({ artifact }: Props) {
   const description = descKey ? t(descKey) : artifact.description;
   const copy = personalCopy(email ?? "guest", artifact.id, artifact.version ?? "1.0");
   const isExtra = artifact.kind === "extra";
-  const linkedBanner = !isExtra ? relatedBanner(artifact) : undefined;
-  const relatedBannerLine = linkedBanner
-    ? `${t("manifestations.vekon")} · ${linkedBanner.title.split(/\s*\/\s*/)[0]!.trim()} · Banner`
-    : null;
   const pdfHref = artifact.downloads
     ? (artifact.downloads[editionLang] ?? artifact.downloads.en)
     : undefined;
@@ -116,7 +111,7 @@ export function OwnedObject({ artifact }: Props) {
 
             <div className="object-stack__title" ref={titleRef}>
               <h1 id="owned-title" className="object-stack__heading">
-                {artifact.title}
+                {localizedTitle(t, artifact)}
               </h1>
               {(artifactSubtitleKey(artifact.id) ? t(artifactSubtitleKey(artifact.id)!) : artifact.subtitle) ? (
                 <p className="object-stack__sub">
@@ -178,15 +173,6 @@ export function OwnedObject({ artifact }: Props) {
                       </button>
                     ))}
                   </div>
-                </div>
-              ) : null}
-
-              {relatedBannerLine ? (
-                <div className="related-manifestation">
-                  <p className="related-manifestation__kicker">
-                    {t("manifestations.related")}
-                  </p>
-                  <p className="related-manifestation__line">{relatedBannerLine}</p>
                 </div>
               ) : null}
 

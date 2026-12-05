@@ -3,7 +3,7 @@
 import type { Artifact } from "@/data/artifacts";
 import { formatPrice } from "@/data/artifacts";
 import { useLanguage } from "@/components/LanguageProvider";
-import { artifactSubtitleKey } from "@/lib/i18n";
+import { artifactSubtitleKey, localizedTitle } from "@/lib/i18n";
 import { ArtworkCover } from "./ArtworkCover";
 import { ReleasesHud } from "./Hud";
 
@@ -55,7 +55,7 @@ export function ReleasesStrip({ artifacts, activeId, onSelect }: Props) {
                 aria-pressed={active}
                 aria-label={t("showObject", {
                   number: artifact.number,
-                  title: artifact.title,
+                  title: localizedTitle(t, artifact),
                 })}
                 onClick={() => onSelect(artifact)}
               >
@@ -69,7 +69,7 @@ export function ReleasesStrip({ artifacts, activeId, onSelect }: Props) {
                     <span className="release-slot__badge">{artifact.number}</span>
                   </span>
                   <span className="release-slot__hang">
-                    <span className="release-slot__title">{artifact.title}</span>
+                    <span className="release-slot__title">{localizedTitle(t, artifact)}</span>
                     <span className="release-slot__price">{price}</span>
                   </span>
                 </span>

@@ -5,7 +5,7 @@ import type { Artifact, ArtifactKind } from "@/data/artifacts";
 import { formatPrice, isExtra, isPublication } from "@/data/artifacts";
 import { useAccess } from "@/components/AccessProvider";
 import { useLanguage } from "@/components/LanguageProvider";
-import { LANGUAGES, LANGUAGE_NAMES, kindKey, type Language } from "@/lib/i18n";
+import { LANGUAGES, LANGUAGE_NAMES, kindKey, type Language, localizedTitle } from "@/lib/i18n";
 import { useViewMode } from "@/components/ViewModeProvider";
 import { ArtworkCover } from "./ArtworkCover";
 import { FeaturedObject } from "./FeaturedObject";
@@ -148,7 +148,7 @@ export function CollectionGrid({
                   className="shelf-card shelf-card--missing"
                   aria-label={t("collection.missingObject")
                     .replace("{number}", artifact.number)
-                    .replace("{title}", artifact.title)}
+                    .replace("{title}", localizedTitle(t, artifact))}
                   onClick={unlock}
                 >
                   <span className="shelf-card__frame">
@@ -161,7 +161,7 @@ export function CollectionGrid({
                       <span className="shelf-card__badge">{artifact.number}</span>
                     </span>
                     <span className="shelf-card__hang">
-                      <span className="shelf-card__name">{artifact.title}</span>
+                      <span className="shelf-card__name">{localizedTitle(t, artifact)}</span>
                       <span className="shelf-card__kind">
                         {t("collection.locked")}
                       </span>
@@ -269,10 +269,10 @@ export function CollectionGrid({
                       held
                         ? t("showObject")
                             .replace("{number}", artifact.number)
-                            .replace("{title}", artifact.title)
+                            .replace("{title}", localizedTitle(t, artifact))
                         : t("collection.missingObject")
                             .replace("{number}", artifact.number)
-                            .replace("{title}", artifact.title)
+                            .replace("{title}", localizedTitle(t, artifact))
                     }
                     onClick={() => {
                       onSelect(artifact);
@@ -292,7 +292,7 @@ export function CollectionGrid({
                         <span className="shelf-card__badge">{artifact.number}</span>
                       </span>
                       <span className="shelf-card__hang">
-                        <span className="shelf-card__name">{artifact.title}</span>
+                        <span className="shelf-card__name">{localizedTitle(t, artifact)}</span>
                         <span className="shelf-card__kind">
                           {held
                             ? t(kindKey(artifact.kind)).toUpperCase()
@@ -349,7 +349,7 @@ export function CollectionGrid({
                       <span className="extra-card__id">
                         {t("collection.banner")} {artifact.number}
                       </span>
-                      <span className="extra-card__name">{artifact.title}</span>
+                      <span className="extra-card__name">{localizedTitle(t, artifact)}</span>
                       <span className="extra-card__dl">{t("collection.download")}</span>
                     </span>
                   </button>
