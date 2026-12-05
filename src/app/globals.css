@@ -2497,6 +2497,10 @@ html[data-view="schema"] .annotation {
   background: #0a0a0a;
 }
 
+.vekon-mark__plate--films {
+  background: #5c1628;
+}
+
 html[data-view="schema"] .vekon-mark__plate {
   background: transparent;
   border: 1px dashed var(--line-strong);

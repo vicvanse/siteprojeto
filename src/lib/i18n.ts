@@ -189,6 +189,7 @@ export type MessageKey =
   | "manifestations.alsoInVekon"
   | "papersKind"
   | "lifeKind"
+  | "filmsKind"
   | "tagline"
   | "showObject"
   | "free"
@@ -327,6 +328,7 @@ const en: Dictionary = {
   "manifestations.alsoInVekon": "Also exists in Vekon",
   papersKind: "texts",
   lifeKind: "a diary app",
+  filmsKind: "short films",
   tagline: "a Vekon project",
   showObject: "Show object {number}: {title}",
   free: "FREE",
@@ -473,6 +475,7 @@ const pt: Dictionary = {
   "manifestations.alsoInVekon": "Também existe no Vekon",
   papersKind: "textos",
   lifeKind: "um app de diário",
+  filmsKind: "vídeos curtos",
   tagline: "um projeto Vekon",
   showObject: "Mostrar objeto {number}: {title}",
   free: "GRÁTIS",
@@ -618,6 +621,7 @@ const es: Dictionary = {
   "manifestations.alsoInVekon": "También existe en Vekon",
   papersKind: "textos",
   lifeKind: "una app de diario",
+  filmsKind: "videos breves",
   tagline: "un proyecto Vekon",
   showObject: "Mostrar objeto {number}: {title}",
   free: "GRATIS",
@@ -763,6 +767,7 @@ const de: Dictionary = {
   "manifestations.alsoInVekon": "Gibt es auch in Vekon",
   papersKind: "Texte",
   lifeKind: "eine Tagebuch-App",
+  filmsKind: "Kurzfilme",
   tagline: "ein Vekon-Projekt",
   showObject: "Objekt zeigen {number}: {title}",
   free: "GRATIS",
@@ -908,6 +913,7 @@ const fr: Dictionary = {
   "manifestations.alsoInVekon": "Existe aussi dans Vekon",
   papersKind: "textes",
   lifeKind: "une app de journal",
+  filmsKind: "courts métrages",
   tagline: "un projet Vekon",
   showObject: "Afficher l’objet {number} : {title}",
   free: "GRATUIT",
@@ -1053,6 +1059,7 @@ const it: Dictionary = {
   "manifestations.alsoInVekon": "Esiste anche in Vekon",
   papersKind: "testi",
   lifeKind: "un'app diario",
+  filmsKind: "cortometraggi",
   tagline: "un progetto Vekon",
   showObject: "Mostra oggetto {number}: {title}",
   free: "GRATIS",
@@ -1198,6 +1205,7 @@ const ja: Dictionary = {
   "manifestations.alsoInVekon": "Vekon にもあります",
   papersKind: "テキスト",
   lifeKind: "日記アプリ",
+  filmsKind: "短編映像",
   tagline: "Vekon プロジェクト",
   showObject: "オブジェクト {number} を表示: {title}",
   free: "無料",
@@ -1343,6 +1351,7 @@ const ko: Dictionary = {
   "manifestations.alsoInVekon": "Vekon에도 있습니다",
   papersKind: "텍스트",
   lifeKind: "다이어리 앱",
+  filmsKind: "단편 영상",
   tagline: "Vekon 프로젝트",
   showObject: "오브젝트 {number} 보기: {title}",
   free: "무료",
@@ -1488,6 +1497,7 @@ const zhCN: Dictionary = {
   "manifestations.alsoInVekon": "也存在于 Vekon",
   papersKind: "文本",
   lifeKind: "日记应用",
+  filmsKind: "短片",
   tagline: "Vekon 项目",
   showObject: "显示物件 {number}：{title}",
   free: "免费",
@@ -1633,6 +1643,7 @@ const zhTW: Dictionary = {
   "manifestations.alsoInVekon": "也存在於 Vekon",
   papersKind: "文本",
   lifeKind: "日記應用",
+  filmsKind: "短片",
   tagline: "Vekon 專案",
   showObject: "顯示物件 {number}：{title}",
   free: "免費",
