@@ -227,7 +227,7 @@ export const releaseArtifacts: Artifact[] = [
     id: "009",
     slug: "manifesto-what-remains",
     number: "001",
-    title: "MANIFESTO",
+    title: "FIRST THING",
     subtitle: "WHAT REMAINS OF THE JOURNEY",
     type: "booklet",
     kind: "essay",

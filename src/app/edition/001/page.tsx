@@ -3,7 +3,7 @@ import { PrintedEdition } from "@/components/edition/PrintedEdition";
 import { withBase } from "@/lib/base-path";
 
 export const metadata: Metadata = {
-  title: "Manifesto · Printed edition",
+  title: "First Thing · Printed edition",
   description:
     "What Remains of the Journey / O Que Fica da Jornada. Object 001, two sheets in one blue ink.",
 };
@@ -13,7 +13,7 @@ export default function Edition001Page() {
     <PrintedEdition
       id="009"
       number="001"
-      title="Manifesto"
+      title="First Thing"
       sheets={2}
       langs={["en", "pt"]}
       downloads={{
