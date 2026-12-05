@@ -294,7 +294,7 @@ export function VekonHome() {
         VEKON · MEMORY · PERSONAS
       </div>
       <div className="vh-side vh-side--right" aria-hidden>
-        LIFE · PAPERS — OBSERVE BEFORE INTERPRETING
+        LIFE · PAPERS · FILMS — OBSERVE BEFORE INTERPRETING
       </div>
 
       <header className="vh-bar">
@@ -310,6 +310,7 @@ export function VekonHome() {
           <nav className="vh-jump" aria-label="Vekon">
             <a onClick={markDoor} href="/landing">Life</a>
             <a onClick={markDoor} href={withBase("/")}>Papers</a>
+            <a href="/films">Films</a>
           </nav>
           <LangSelect />
         </div>
@@ -338,8 +339,8 @@ export function VekonHome() {
             <p className="vh-body vh-body--lead"><AboutLines text={t("home.bodyLead")} lang={lang} /></p>
             <div className="vh-hero__foot">
               <ul className="vh-facts" aria-hidden>
-                <li>02 doors</li>
-                <li>Life · Papers</li>
+                <li>03 doors</li>
+                <li>Life · Papers · Films</li>
                 <li>Memory · Personas</li>
               </ul>
             </div>
@@ -485,6 +486,41 @@ export function VekonHome() {
             <div className="vh-door__actions">
               <a onClick={markDoor} className="vh-btn vh-btn--dark" href={withBase("/")}>
                 {t("home.papers.open")} <span aria-hidden>→</span>
+              </a>
+            </div>
+          </article>
+          {/* Films lives at /films (its own project, rewritten by the Vekon site):
+              a plain <a> with an absolute path, like the Life links. */}
+          <article className="vh-door vh-door--films" style={{ ["--i" as string]: 4 }}>
+            <div className="vh-door__top" aria-hidden>
+              <span className="vh-pill">DOOR / 03</span>
+              <span className="vh-door__route">/films</span>
+            </div>
+            <div className="vh-door__well vh-door__well--wine">
+              {/* eslint-disable-next-line @next/next/no-img-element */}
+              <img src={withBase("/vekon-films-icon.png")} alt="" width={180} height={180} draggable={false} />
+            </div>
+            <div className="vh-door__head">
+              <span className="vh-door__icon vh-door__icon--wine">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={withBase("/vekon-films-icon.png")} alt="" width={56} height={56} draggable={false} />
+              </span>
+              <div>
+                <p className="vh-door__kind">{t("home.films.label")}</p>
+                <h2 className="vh-door__name">
+                  <span>Vekon:</span> Films
+                </h2>
+                <p className="vh-menu-line" aria-hidden>
+                  <span className="vh-menu-line__name">Films</span>
+                  <span className="vh-menu-line__dots" />
+                  <span className="vh-menu-line__price">{t("home.free")}</span>
+                </p>
+              </div>
+            </div>
+            <p className="vh-door__body">{t("home.films.body")}</p>
+            <div className="vh-door__actions">
+              <a className="vh-btn vh-btn--dark" href="/films">
+                {t("home.films.open")} <span aria-hidden>→</span>
               </a>
             </div>
           </article>

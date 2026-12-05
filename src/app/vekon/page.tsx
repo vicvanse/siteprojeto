@@ -9,7 +9,7 @@ import { withBase } from "@/lib/base-path";
 export const metadata: Metadata = {
   title: { absolute: "Vekon" },
   description:
-    "Observe before interpreting. Vekon Life, a diary for your days, and Vekon: Papers, short texts kept as objects.",
+    "Observe before interpreting. Vekon Life, a diary for your days; Vekon: Papers, short texts kept as objects; and Vekon: Films, short films kept as numbered tapes.",
   icons: {
     icon: [{ url: withBase("/vekon-mark.png"), type: "image/png" }],
     apple: [{ url: withBase("/vekon-mark.png"), type: "image/png" }],
