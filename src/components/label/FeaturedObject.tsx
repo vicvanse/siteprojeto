@@ -4,6 +4,8 @@ import { useLayoutEffect, useRef, useState, type CSSProperties } from "react";
 import type { Artifact, ArtifactLang } from "@/data/artifacts";
 import {
   formatPrice,
+  hasManifestation,
+  relatedBanner,
 } from "@/data/artifacts";
 import { useAccess } from "@/components/AccessProvider";
 import { useLanguage } from "@/components/LanguageProvider";
@@ -43,6 +45,9 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
   const missing = variant === "missing";
   const descKey = artifactDescriptionKey(artifact.id);
   const description = descKey ? t(descKey) : artifact.description;
+  /* Same objects as before (those with a Vekon manifestation), Papers row only. */
+  const showManifestations =
+    hasManifestation(artifact, "banner") && Boolean(relatedBanner(artifact));
   const subKey = artifactSubtitleKey(artifact.id);
   const subtitle = subKey ? t(subKey) : artifact.subtitle;
   const freeDownload =
@@ -150,6 +155,29 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
                   </a>
                 ) : null}
               </div>
+
+              {/* Manifestations: the Papers booklet only. The Vekon banner row
+                  (an asset in the app) is out until that work resumes. */}
+              {showManifestations ? (
+                <div
+                  className="manifestations"
+                  role="group"
+                  aria-label={t("manifestations")}
+                >
+                  <p className="manifestations__label">{t("manifestations")}</p>
+                  <div className="manifestations__row">
+                    <span className="manifestations__channel">
+                      {t("manifestations.papers")}
+                    </span>
+                    <span className="manifestations__item">
+                      {t("manifestations.pdfBooklet")}
+                    </span>
+                    <span className="manifestations__meta">
+                      {artifact.pages ?? 0} {t("pages").toLowerCase()}
+                    </span>
+                  </div>
+                </div>
+              ) : null}
 
               {artifact.themes?.length || artifact.references?.length ? (
                 <div className="cx-themes">
