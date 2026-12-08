@@ -463,12 +463,12 @@ export function VekonHome() {
             </div>
             <div className="vh-door__well vh-door__well--orange">
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img src={withBase("/vekon-papers-icon.png")} alt="" width={180} height={180} draggable={false} />
+              <img src={withBase("/vekon-papers-icon-orange.png")} alt="" width={180} height={180} draggable={false} />
             </div>
             <div className="vh-door__head">
               <span className="vh-door__icon vh-door__icon--orange">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
-                <img src={withBase("/vekon-papers-icon.png")} alt="" width={56} height={56} draggable={false} />
+                <img src={withBase("/vekon-papers-icon-orange.png")} alt="" width={56} height={56} draggable={false} />
               </span>
               <div>
                 <p className="vh-door__kind">{t("home.papers.label")}</p>

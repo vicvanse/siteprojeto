@@ -50,7 +50,7 @@ export function CoverPage() {
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 className="bk-mark"
-                src={withBase("/vekon-papers-icon.png")}
+                src={withBase("/vekon-papers-icon-orange.png")}
                 alt=""
                 width={22}
                 height={22}

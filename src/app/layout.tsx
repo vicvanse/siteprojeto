@@ -50,8 +50,8 @@ export const metadata: Metadata = {
   description:
     "Independent digital-object label from the Vekon universe. Store × archive × laboratory × gallery.",
   icons: {
-    icon: [{ url: withBase("/vekon-papers-icon.png"), type: "image/png" }],
-    apple: [{ url: withBase("/vekon-papers-icon.png"), type: "image/png" }],
+    icon: [{ url: withBase("/vekon-papers-icon-orange.png"), type: "image/png" }],
+    apple: [{ url: withBase("/vekon-papers-icon-orange.png"), type: "image/png" }],
   },
 };
 
