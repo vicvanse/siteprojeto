@@ -421,7 +421,7 @@ export function VekonHome() {
         <div className="vh-doors">
           <article className="vh-door vh-door--life" style={{ ["--i" as string]: 2 }}>
             <div className="vh-door__top" aria-hidden>
-              <span className="vh-pill">DOOR / 01</span>
+              <span className="vh-pill">DOOR / 03</span>
               <span className="vh-door__route">/landing</span>
             </div>
             <div className="vh-door__well vh-door__well--dark">
@@ -458,7 +458,7 @@ export function VekonHome() {
 
           <article className="vh-door vh-door--papers" style={{ ["--i" as string]: 3 }}>
             <div className="vh-door__top" aria-hidden>
-              <span className="vh-pill">DOOR / 02</span>
+              <span className="vh-pill">DOOR / 01</span>
               <span className="vh-door__route">/papers</span>
             </div>
             <div className="vh-door__well vh-door__well--orange">
@@ -493,7 +493,7 @@ export function VekonHome() {
               a plain <a> with an absolute path, like the Life links. */}
           <article className="vh-door vh-door--films" style={{ ["--i" as string]: 4 }}>
             <div className="vh-door__top" aria-hidden>
-              <span className="vh-pill">DOOR / 03</span>
+              <span className="vh-pill">DOOR / 02</span>
               <span className="vh-door__route">/films</span>
             </div>
             <div className="vh-door__well vh-door__well--wine">
