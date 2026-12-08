@@ -1060,3 +1060,12 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   .vh-door .vh-btn{min-height:34px!important;padding:0 .85rem!important;font-size:10px!important}
   .vh-door__actions{gap:6px!important}
 }
+
+/* Desktop: no captions under the Living Ring, no sign-off at the foot. */
+@media (min-width:901px){
+  .vekon-home .vh-mark figcaption,.vekon-home .vh-foot{display:none!important}
+}
+/* …and the same gap below the panel as under the header. */
+@media (min-width:901px) and (min-height:720px){
+  .vekon-home{padding-bottom:clamp(18px,3vh,36px)}
+}
