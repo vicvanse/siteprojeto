@@ -817,6 +817,8 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 /* About in two voices: the first sentence as an ink serif headline with
    "forget" struck through in pencil, then Vekon's answer, quieter. */
 .vh-body-head{display:block;font-family:var(--font-serif),Georgia,serif;font-style:italic;font-weight:400;font-size:23px;line-height:1.32;color:#1f2a6b;letter-spacing:-.005em;font-size-adjust:none}
+/* Desktop: the sentence stands upright; the italic stays on mobile. */
+@media (min-width:901px){.vh-body-head{font-style:normal}}
 .vh-body-tail{display:block;margin-top:10px;font-size:14.5px;line-height:1.55;color:#5f626b}
 .vh-forget{position:relative;display:inline-block}
 .vh-forget svg{position:absolute;left:-6%;top:50%;width:112%;height:.55em;transform:translateY(-35%) rotate(-2deg);overflow:visible;pointer-events:none}
@@ -1027,6 +1029,12 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 @media (max-width:900px){
   .vekon-home .vh-projects-box .vh-projects{display:none!important}
   .vh-menu-kicker{margin-bottom:8px!important}
+}
+
+/* Papers: orange emblem, in a well of the same color */
+.vh-door__icon--orange{background:#e8582a}
+@media (min-width:901px){
+  .vh-door__well--orange{background:radial-gradient(circle at 50% 45%,#e8582a 0%,#b83f18 70%)}
 }
 
 /* ── Films, the third door (wine emblem) ───────────────────────── */

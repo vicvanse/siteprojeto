@@ -461,12 +461,12 @@ export function VekonHome() {
               <span className="vh-pill">DOOR / 02</span>
               <span className="vh-door__route">/papers</span>
             </div>
-            <div className="vh-door__well">
+            <div className="vh-door__well vh-door__well--orange">
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img src={withBase("/vekon-papers-icon.png")} alt="" width={180} height={180} draggable={false} />
             </div>
             <div className="vh-door__head">
-              <span className="vh-door__icon">
+              <span className="vh-door__icon vh-door__icon--orange">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={withBase("/vekon-papers-icon.png")} alt="" width={56} height={56} draggable={false} />
               </span>
