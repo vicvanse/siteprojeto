@@ -1102,3 +1102,9 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   .vekon-home:has(.vh-door--films:hover) .vh-dial__marks{stroke:#7a1a33}
   .vekon-home:has(.vh-door--life:hover) .vh-dial__marks{stroke:#0d0808}
 }
+
+/* Desktop, one screen: the Vekon panel is a bit shorter than the window
+   allows, with the same space above and below, closer to the doors' height. */
+@media (min-width:901px) and (min-height:720px){
+  .vh-hero{margin-block:clamp(0px,6.3vh,84px)}
+}
