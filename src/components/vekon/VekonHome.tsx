@@ -290,12 +290,6 @@ export function VekonHome() {
         } as CSSProperties
       }
     >
-      <div className="vh-side vh-side--left" aria-hidden>
-        VEKON · MEMORY · PERSONAS
-      </div>
-      <div className="vh-side vh-side--right" aria-hidden>
-        LIFE · PAPERS · FILMS — OBSERVE BEFORE INTERPRETING
-      </div>
 
       <header className="vh-bar">
         {/* Mobile: the language as a circle in the top-left corner */}
