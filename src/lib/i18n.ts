@@ -153,6 +153,8 @@ export type MessageKey =
   | "home.papers.label"
   | "home.papers.body"
   | "home.seal"
+  | "home.dialHint"
+  | "home.dialOf"
   | "home.free"
   | "home.menu"
   | "home.papers.open"
@@ -240,6 +242,8 @@ const en: Dictionary = {
   "home.papers.label": "Publisher",
   "home.papers.body": "Texts on anything worth your attention. Just read. Or don't, whatever.",
   "home.seal": "Keep what counts",
+  "home.dialHint": "Turn it to your age",
+  "home.dialOf": "of 80 years",
   "home.free": "free",
   "home.menu": "Menu",
   "home.papers.open": "Open Papers",
@@ -388,6 +392,8 @@ const pt: Dictionary = {
   "home.papers.label": "Editora",
   "home.papers.body": "Textos sobre qualquer coisa que valha a atenção. Só lê. Ou não, tanto faz.",
   "home.seal": "Guarde o que conta",
+  "home.dialHint": "Gire até a sua idade",
+  "home.dialOf": "de 80 anos",
   "home.free": "grátis",
   "home.menu": "Cardápio",
   "home.papers.open": "Abrir o Papers",
@@ -578,6 +584,8 @@ const es: Dictionary = {
   "home.papers.label": "Editorial",
   "home.papers.body": "Textos sobre cualquier cosa que valga la atención. Solo lee. O no, da igual.",
   "home.seal": "Guarda lo que cuenta",
+  "home.dialHint": "Gíralo hasta tu edad",
+  "home.dialOf": "de 80 años",
   "home.free": "gratis",
   "home.menu": "Carta",
   "home.papers.open": "Abrir Papers",
@@ -725,6 +733,8 @@ const de: Dictionary = {
   "home.papers.label": "Verlag",
   "home.papers.body": "Texte über alles, was die Aufmerksamkeit wert ist. Lies einfach. Oder nicht, ist auch egal.",
   "home.seal": "Behalte, was zählt",
+  "home.dialHint": "Dreh bis zu deinem Alter",
+  "home.dialOf": "von 80 Jahren",
   "home.free": "gratis",
   "home.menu": "Karte",
   "home.papers.open": "Papers öffnen",
@@ -872,6 +882,8 @@ const fr: Dictionary = {
   "home.papers.label": "Éditeur",
   "home.papers.body": "Des textes sur tout ce qui vaut l'attention. Lis, c'est tout. Ou pas, peu importe.",
   "home.seal": "Garde ce qui compte",
+  "home.dialHint": "Tournez jusqu'à votre âge",
+  "home.dialOf": "sur 80 ans",
   "home.free": "gratuit",
   "home.menu": "Carte",
   "home.papers.open": "Ouvrir Papers",
@@ -1019,6 +1031,8 @@ const it: Dictionary = {
   "home.papers.label": "Editore",
   "home.papers.body": "Testi su qualsiasi cosa valga l'attenzione. Leggi e basta. O no, fa lo stesso.",
   "home.seal": "Tieni ciò che conta",
+  "home.dialHint": "Gira fino alla tua età",
+  "home.dialOf": "di 80 anni",
   "home.free": "gratis",
   "home.menu": "Menù",
   "home.papers.open": "Apri Papers",
@@ -1166,6 +1180,8 @@ const ja: Dictionary = {
   "home.papers.label": "出版",
   "home.papers.body": "注目に値するものなら、なんでも書いた文章。とにかく読んで。読まなくても、別にいい。",
   "home.seal": "大切なものを残そう",
+  "home.dialHint": "あなたの年齢まで回す",
+  "home.dialOf": "/ 80年",
   "home.free": "無料",
   "home.menu": "メニュー",
   "home.papers.open": "Papers を開く",
@@ -1313,6 +1329,8 @@ const ko: Dictionary = {
   "home.papers.label": "출판",
   "home.papers.body": "주목할 만한 것이라면 무엇이든 다룬 글. 그냥 읽어요. 아니면 말고요.",
   "home.seal": "소중한 것을 간직하세요",
+  "home.dialHint": "당신의 나이까지 돌려 보세요",
+  "home.dialOf": "/ 80년",
   "home.free": "무료",
   "home.menu": "메뉴",
   "home.papers.open": "Papers 열기",
@@ -1460,6 +1478,8 @@ const zhCN: Dictionary = {
   "home.papers.label": "出版",
   "home.papers.body": "关于任何值得关注之事的文字。读就是了。不读也无所谓。",
   "home.seal": "留住重要的",
+  "home.dialHint": "转到你的年龄",
+  "home.dialOf": "/ 80 年",
   "home.free": "免费",
   "home.menu": "菜单",
   "home.papers.open": "打开 Papers",
@@ -1607,6 +1627,8 @@ const zhTW: Dictionary = {
   "home.papers.label": "出版",
   "home.papers.body": "關於任何值得關注之事的文字。讀就是了。不讀也無所謂。",
   "home.seal": "留住重要的",
+  "home.dialHint": "轉到你的年齡",
+  "home.dialOf": "/ 80 年",
   "home.free": "免費",
   "home.menu": "菜單",
   "home.papers.open": "開啟 Papers",
