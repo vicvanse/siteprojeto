@@ -74,7 +74,6 @@ function TodayLine() {
   const dayLabel = /^zh/.test(loc) ? `${word} ${vekonDay} 天` : /^(ja|ko)$/.test(loc) ? `${vekonDay}${word}` : `${word} ${vekonDay}`;
   return (
     <time className="vh-bar__meta" dateTime={now.toISOString().slice(0, 10)}>
-      <span className="vh-dot" aria-hidden />
       {weekday} · {date}
       <br />
       Vekon · {dayLabel}

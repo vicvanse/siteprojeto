@@ -1076,3 +1076,14 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   .vh-door--papers{--i:2!important}
   .vh-door--films{--i:3!important}
 }
+
+/* Desktop: the door buttons are centered and all light, like "Learn more";
+   the answer line ("Write them down.") is the one black plate. */
+@media (min-width:901px){
+  .vekon-home .vh-door .vh-door__actions{justify-content:center}
+  .vekon-home .vh-door .vh-btn--dark{background:var(--sb)!important;color:#2a2a2a;box-shadow:4px 4px 8px var(--sd),-4px -4px 8px var(--sl)}
+  .vekon-home .vh-body-tail{background:#151515!important;color:#f7f7f5}
+}
+@media (min-width:901px) and (hover:hover){
+  .vekon-home .vh-door .vh-btn--dark:hover{background:#2a2a2a!important;color:#f7f7f5}
+}
