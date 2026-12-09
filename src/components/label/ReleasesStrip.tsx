@@ -27,16 +27,16 @@ export function ReleasesStrip({ artifacts, activeId, onSelect }: Props) {
 
   return (
     <section className="releases" aria-labelledby="releases-title">
-      {ordered.length > 0 ? (
-        <ReleasesHud
-          first={ordered[0]!.number}
-          last={ordered[ordered.length - 1]!.number}
-        />
-      ) : null}
       <div className="releases__head">
         <p className="releases__title-pill" id="releases-title">
           {t("releases")}
         </p>
+        {ordered.length > 0 ? (
+          <ReleasesHud
+            first={ordered[0]!.number}
+            last={ordered[ordered.length - 1]!.number}
+          />
+        ) : null}
         <p className="releases__count-pill">
           {String(ordered.length).padStart(2, "0")} {t("objects")}
         </p>
