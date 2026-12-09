@@ -10,6 +10,9 @@ const SPREAD = 0.62;
 /** Idle drift: one turn every 40 seconds. */
 const DRIFT = TAU / 40;
 const START = TAU * 0.425;
+/** Seconds the marks follow the pointer before they go their own way, and for how long. */
+const FOLLOW_FOR = 30;
+const ALONE_FOR = 20;
 
 /** Shortest signed way from a to b around the circle. */
 const turnTo = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
@@ -38,6 +41,7 @@ const nearest = (angle: number) => ((Math.round((angle / TAU) * COUNT) % COUNT) 
 /**
  * Desktop: the Living Ring inside a ring of marks. The marks swell toward the
  * pointer, wherever it is on the page, and drift slowly around when it rests.
+ * After FOLLOW_FOR seconds of following they ignore it for ALONE_FOR seconds.
  */
 export function LivingDial() {
   const svg = useRef<SVGSVGElement>(null);
@@ -51,6 +55,8 @@ export function LivingDial() {
     let angle = START;
     let target: number | null = null;
     let movedAt = 0;
+    let followed = 0;
+    let alone = 0;
     let last = 0;
     let lit = nearest(START);
     let frame = 0;
@@ -68,7 +74,15 @@ export function LivingDial() {
     const tick = (now: number) => {
       const dt = last ? Math.min(now - last, 64) / 1000 : 0;
       last = now;
-      if (target !== null && now - movedAt < 2500) {
+      if (alone > 0) {
+        alone -= dt;
+        angle += DRIFT * dt;
+      } else if (target !== null && now - movedAt < 2500) {
+        followed += dt;
+        if (followed >= FOLLOW_FOR) {
+          followed = 0;
+          alone = ALONE_FOR;
+        }
         angle += turnTo(angle, target) * (1 - Math.exp(-dt * 7));
       } else {
         target = null;
