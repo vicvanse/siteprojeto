@@ -255,7 +255,7 @@ html:root .read-btn{background:var(--sb);box-shadow:var(--r-sm)}
   .viewport__panel > .cx-code{right:24px}
   .cx-code__label{text-align:right;margin-top:1px}
   .viewport__panel > .cx-rule{left:24px;right:24px;top:52px;height:1px}
-  .releases > .cx-index{top:26px;left:50%;transform:translateX(-50%);white-space:nowrap}
+  .releases__head > .cx-index{position:static;margin-right:auto;white-space:nowrap}
   .cx-side{position:fixed;top:40vh;writing-mode:vertical-rl;font-size:9px}
   .cx-side--left{left:2px;transform:rotate(180deg)}
   .cx-side--right{right:2px}
