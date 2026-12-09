@@ -11,8 +11,8 @@ const SPREAD = 0.62;
 const DRIFT = TAU / 40;
 const START = TAU * 0.425;
 /** Seconds the marks follow the pointer before they go their own way, and for how long. */
-const FOLLOW_FOR = 30;
-const ALONE_FOR = 20;
+const FOLLOW_FOR = 7;
+const ALONE_FOR = 7;
 
 /** Shortest signed way from a to b around the circle. */
 const turnTo = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
