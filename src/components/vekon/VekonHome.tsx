@@ -6,7 +6,7 @@ import { LANGUAGES, LANGUAGE_INITIALS, LANGUAGE_NAMES, type Language } from "@/l
 import { withBase } from "@/lib/base-path";
 import { ACCENT_PALETTES, ACCENT_ORDER, type AccentHue } from "@/lib/accent";
 import { LivingRingMark } from "@/components/label/LivingRingMark";
-import { LifeDial } from "@/components/vekon/LifeDial";
+import { LivingDial } from "@/components/vekon/LivingDial";
 import { useAccent } from "@/components/AccentProvider";
 import "./vekon-home.css";
 
@@ -369,7 +369,7 @@ export function VekonHome() {
             <img className="vh-mcloud vh-mcloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" aria-hidden width={760} height={259} />
             {/* eslint-disable-next-line @next/next/no-img-element */}
             <img className="vh-mcloud vh-mcloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" aria-hidden width={640} height={297} />
-            <LifeDial />
+            <LivingDial />
             <figcaption aria-hidden>
               <span>LIVING RING</span>
               <span>V-000</span>
