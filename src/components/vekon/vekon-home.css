@@ -4,12 +4,12 @@
 .vekon-home{--sb:#e6e7eb;--sd:#c3c6cd;--sl:#fff;--mono:var(--font-mono),monospace;position:relative;color:#1f1f1f}
 .vh-sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0)}
 .vh-dot{display:inline-block;width:6px;height:6px;border-radius:9px;background:#e8582a;margin-right:6px;vertical-align:1px}
-.vh-label,.vh-doors-label,.vh-door__kind,.vh-foot,.vh-bar__meta,.vh-pill,.vh-code span,.vh-door__route,.vh-side,.vh-mark figcaption,.vh-facts li,.vh-jump a{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase}
+.vh-label,.vh-doors-label,.vh-door__kind,.vh-foot,.vh-bar__meta,.vh-pill,.vh-code span,.vh-door__route,.vh-mark figcaption,.vh-facts li,.vh-jump a{font-family:var(--mono);letter-spacing:.14em;text-transform:uppercase}
 .vh-label,.vh-doors-label,.vh-door__kind,.vh-foot{font-size:9.5px;color:#555}
 
 /* Header */
 .vh-bar{position:relative;display:flex;align-items:center;justify-content:space-between;gap:12px}
-.vh-bar__meta,.vh-jump,.vh-side,.vh-hero__top,.vh-door__top,.vh-door__well,.vh-mark,.vh-facts{display:none}
+.vh-bar__meta,.vh-jump,.vh-hero__top,.vh-door__top,.vh-door__well,.vh-mark,.vh-facts{display:none}
 .vh-plate{display:inline-flex;align-items:center;gap:10px;padding:8px 18px 8px 9px;border-radius:999px;background:#151515;color:#f3efe6;text-decoration:none;box-shadow:6px 8px 16px rgba(0,0,0,.22),-5px -5px 12px rgba(255,255,255,.9)}
 .vh-plate img{width:30px;height:30px;border-radius:50%;object-fit:cover}
 .vh-plate__word{font-weight:800;font-size:15px;letter-spacing:.02em;text-transform:uppercase}
@@ -58,9 +58,6 @@
   .vh-jump a{padding:9px 16px;border-radius:999px;font-size:10.5px;color:#5a5a5a;text-decoration:none;transition:background .15s,color .15s,box-shadow .15s}
   .vh-jump a:hover{background:#f4f4f6;color:#1a1a1a;box-shadow:3px 3px 7px var(--sd),-3px -3px 7px var(--sl)}
 
-  .vh-side{display:block;position:fixed;top:40vh;writing-mode:vertical-rl;font-size:9px;color:#7a7c82;pointer-events:none}
-  .vh-side--left{left:10px;transform:rotate(180deg)}
-  .vh-side--right{right:10px}
 
   /* Hero: one large panel, text left and the mark in a well on the right */
   .vh-hero{position:relative;padding:22px 34px 40px;border-radius:38px}
@@ -106,7 +103,6 @@
   .vh-bar__meta{display:none}
   .vh-hero__grid{gap:32px}
 }
-@media (max-width:1440px){.vh-side{display:none!important}}
 
 /* Same entrance as Papers (html[data-enter] is set before paint in layout.tsx). */
 html[data-enter] .vh-bar{animation:papers-fade .7s ease-out both;animation-delay:1.3s}
@@ -180,9 +176,6 @@ html[data-script="cjk"] .vh-title{line-height:1.2}
   .vh-door .vh-btn{min-height:clamp(38px,5vh,44px)}
 
   .vh-foot{grid-area:foot;margin:clamp(10px,1.6vh,16px) 0 0!important}
-  .vh-side{top:50%;transform-origin:center}
-  .vh-side--left{transform:translateY(-50%) rotate(180deg)}
-  .vh-side--right{transform:translateY(-50%)}
 }
 
 /* One screen, revised: Vekon is the main panel; Life and Papers are two
