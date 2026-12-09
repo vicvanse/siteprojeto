@@ -11,8 +11,8 @@ const SPREAD = 0.62;
 const DRIFT = TAU / 40;
 const START = TAU * 0.425;
 /** Seconds the marks follow the pointer before they go their own way, and for how long. */
-const FOLLOW_FOR = 30;
-const ALONE_FOR = 20;
+const FOLLOW_FOR = 7;
+const ALONE_FOR = 7;
 
 /** Shortest signed way from a to b around the circle. */
 const turnTo = (a: number, b: number) => Math.atan2(Math.sin(b - a), Math.cos(b - a));
@@ -72,13 +72,17 @@ export function LivingDial() {
     };
 
     const tick = (now: number) => {
-      const dt = last ? Math.min(now - last, 64) / 1000 : 0;
+      const gap = last ? now - last : 0;
+      /* Motion takes short steps; the clock keeps real time on slow screens
+         (but not while the tab is hidden). */
+      const dt = Math.min(gap, 64) / 1000;
+      const clock = Math.min(gap, 1000) / 1000;
       last = now;
       if (alone > 0) {
-        alone -= dt;
+        alone -= clock;
         angle += DRIFT * dt;
       } else if (target !== null && now - movedAt < 2500) {
-        followed += dt;
+        followed += clock;
         if (followed >= FOLLOW_FOR) {
           followed = 0;
           alone = ALONE_FOR;
