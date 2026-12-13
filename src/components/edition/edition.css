@@ -404,14 +404,13 @@
   }
 }
 
-/* Phone: back, language and PDF on one row, the object line small under it. */
+/* Phone: back, language and PDF centred on one row. */
 @media (max-width: 600px) {
   .edition__bar {
-    grid-template-columns: auto minmax(0, 1fr);
-    grid-template-areas:
-      "back controls"
-      "id id";
-    gap: 6px 8px;
+    grid-template-columns: auto auto;
+    grid-template-areas: "back controls";
+    justify-content: center;
+    gap: 8px;
     padding: 8px 10px 6px;
     border-radius: 0 0 20px 20px;
   }
@@ -422,20 +421,14 @@
   }
 
   .edition__controls {
-    justify-self: end;
+    justify-self: start;
     flex-wrap: nowrap;
-    gap: 6px;
+    gap: 8px;
   }
 
+  /* No room for the object line: the three buttons sit centred on one row. */
   .edition__id {
-    justify-self: center;
-    margin: 0;
-    padding: 0 0 2px;
-    border-radius: 0;
-    box-shadow: none;
-    font-size: 8.5px;
-    letter-spacing: 0.1em;
-    line-height: 1.4;
+    display: none;
   }
 
   .edition__seg button,
