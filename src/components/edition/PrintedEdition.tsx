@@ -6,7 +6,9 @@ import { Loupe } from "./Loupe";
 import "./edition.css";
 import { withBase } from "@/lib/base-path";
 
-type EditionLang = "en" | "pt";
+type EditionLang = "en" | "pt" | "es" | "fr" | "it" | "de" | "ja" | "ko" | "zh-CN" | "zh-TW";
+
+const LANG_LABEL: Partial<Record<EditionLang, string>> = { "zh-CN": "简", "zh-TW": "繁" };
 type Mode = "spreads" | "sequence";
 
 type Props = {
@@ -52,6 +54,78 @@ const COPY: Record<
     pdf: "PDF ↓",
     back: "← Papers",
   },
+  es: {
+    edition: "Edición impresa",
+    sheet: "Hoja",
+    spreads: "Lado a lado",
+    sequence: "Secuencia",
+    note: "Pasa el cursor sobre una hoja para ampliarla y desplázate para cambiar el aumento. En el móvil, mantén pulsado. Esta es la edición tal como se imprimió.",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  fr: {
+    edition: "Édition imprimée",
+    sheet: "Feuille",
+    spreads: "Côte à côte",
+    sequence: "Séquence",
+    note: "Survolez une feuille pour l’agrandir et faites défiler pour changer le grossissement. Sur téléphone, appuyez longuement. Voici l’édition telle qu’elle a été imprimée.",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  it: {
+    edition: "Edizione stampata",
+    sheet: "Foglio",
+    spreads: "Affiancati",
+    sequence: "Sequenza",
+    note: "Passa il mouse su un foglio per ingrandirlo e scorri per cambiare lo zoom. Sul telefono, tieni premuto. Questa è l’edizione esattamente come stampata.",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  de: {
+    edition: "Gedruckte Ausgabe",
+    sheet: "Blatt",
+    spreads: "Nebeneinander",
+    sequence: "Folge",
+    note: "Fahre mit der Maus über ein Blatt, um es zu vergrößern, und scrolle, um den Zoom zu ändern. Auf dem Telefon gedrückt halten. Dies ist die Ausgabe genau wie gedruckt.",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  ja: {
+    edition: "印刷版",
+    sheet: "シート",
+    spreads: "見開き",
+    sequence: "順番",
+    note: "シートにカーソルを合わせると拡大し、スクロールで倍率を変えられます。スマートフォンでは長押ししてください。印刷されたとおりの版です。",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  ko: {
+    edition: "인쇄판",
+    sheet: "장",
+    spreads: "나란히",
+    sequence: "순서대로",
+    note: "장 위에 마우스를 올리면 확대되고, 스크롤하면 배율이 바뀝니다. 휴대폰에서는 길게 누르세요. 인쇄된 그대로의 판입니다.",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  "zh-CN": {
+    edition: "印刷版",
+    sheet: "页",
+    spreads: "并排",
+    sequence: "顺序",
+    note: "将鼠标移到页面上即可放大，滚动可调整倍率。在手机上请长按。这是与印刷完全一致的版本。",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
+  "zh-TW": {
+    edition: "印刷版",
+    sheet: "頁",
+    spreads: "並排",
+    sequence: "順序",
+    note: "將滑鼠移到頁面上即可放大，捲動可調整倍率。在手機上請長按。這是與印刷完全一致的版本。",
+    pdf: "PDF ↓",
+    back: "← Papers",
+  },
 };
 
 const ROMAN = ["I", "II", "III", "IV", "V", "VI", "VII", "VIII", "IX", "X"];
@@ -88,15 +162,16 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
         <span className="edition__brand-spacer" aria-hidden />
         <div className="edition__controls">
           {langs.length > 1 ? (
-            <div className="edition__seg" role="group" aria-label="Language">
+            <div className="edition__seg edition__seg--langs" role="group" aria-label="Language">
               {langs.map((l) => (
                 <button
                   key={l}
                   type="button"
                   aria-pressed={lang === l}
+                  lang={l}
                   onClick={() => setLang(l)}
                 >
-                  {l.toUpperCase()}
+                  {LANG_LABEL[l] ?? l.toUpperCase()}
                 </button>
               ))}
             </div>
