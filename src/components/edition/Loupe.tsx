@@ -14,7 +14,7 @@ type Props = {
 
 const W = 280; // loupe width
 const H = 190; // loupe height
-const MIN = 1.5;
+const MIN = 1;
 const MAX = 6;
 const START = 2.5;
 const TOUCH_HOLD_MS = 260;

@@ -1,6 +1,6 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { Loupe } from "./Loupe";
 import "./edition.css";
@@ -9,6 +9,19 @@ import { withBase } from "@/lib/base-path";
 type EditionLang = "en" | "pt" | "es" | "fr" | "it" | "de" | "ja" | "ko" | "zh-CN" | "zh-TW";
 
 const LANG_LABEL: Partial<Record<EditionLang, string>> = { "zh-CN": "简", "zh-TW": "繁" };
+
+const LANG_NAME: Record<EditionLang, string> = {
+  en: "English",
+  pt: "Português",
+  es: "Español",
+  fr: "Français",
+  it: "Italiano",
+  de: "Deutsch",
+  ja: "日本語",
+  ko: "한국어",
+  "zh-CN": "简体中文",
+  "zh-TW": "繁體中文",
+};
 type Mode = "spreads" | "sequence";
 
 type Props = {
@@ -135,6 +148,25 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
   const { language } = useLanguage();
   const [lang, setLang] = useState<EditionLang>(langs[0] ?? "en");
   const [mode, setMode] = useState<Mode>("spreads");
+  const [langOpen, setLangOpen] = useState(false);
+  const langRef = useRef<HTMLDivElement>(null);
+
+  /* Close the language menu on an outside click or Escape. */
+  useEffect(() => {
+    if (!langOpen) return;
+    const onDown = (e: PointerEvent) => {
+      if (!langRef.current?.contains(e.target as Node)) setLangOpen(false);
+    };
+    const onKey = (e: KeyboardEvent) => {
+      if (e.key === "Escape") setLangOpen(false);
+    };
+    document.addEventListener("pointerdown", onDown);
+    document.addEventListener("keydown", onKey);
+    return () => {
+      document.removeEventListener("pointerdown", onDown);
+      document.removeEventListener("keydown", onKey);
+    };
+  }, [langOpen]);
 
   useEffect(() => {
     const fromUrl = new URLSearchParams(window.location.search).get("lang");
@@ -162,18 +194,41 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
         <span className="edition__brand-spacer" aria-hidden />
         <div className="edition__controls">
           {langs.length > 1 ? (
-            <div className="edition__seg edition__seg--langs" role="group" aria-label="Language">
-              {langs.map((l) => (
-                <button
-                  key={l}
-                  type="button"
-                  aria-pressed={lang === l}
-                  lang={l}
-                  onClick={() => setLang(l)}
-                >
-                  {LANG_LABEL[l] ?? l.toUpperCase()}
-                </button>
-              ))}
+            <div className="edition__lang" ref={langRef}>
+              <button
+                type="button"
+                className="edition__btn edition__lang-btn"
+                aria-haspopup="listbox"
+                aria-expanded={langOpen}
+                aria-label={`Language: ${LANG_NAME[lang]}`}
+                onClick={() => setLangOpen((o) => !o)}
+              >
+                <span lang={lang}>{LANG_LABEL[lang] ?? lang.toUpperCase()}</span>
+                <span className="edition__lang-caret" aria-hidden>
+                  ▾
+                </span>
+              </button>
+              {langOpen ? (
+                <ul className="edition__lang-menu" role="listbox" aria-label="Language">
+                  {langs.map((l) => (
+                    <li key={l}>
+                      <button
+                        type="button"
+                        role="option"
+                        aria-selected={lang === l}
+                        lang={l}
+                        onClick={() => {
+                          setLang(l);
+                          setLangOpen(false);
+                        }}
+                      >
+                        <b>{LANG_LABEL[l] ?? l.toUpperCase()}</b>
+                        <span>{LANG_NAME[l]}</span>
+                      </button>
+                    </li>
+                  ))}
+                </ul>
+              ) : null}
             </div>
           ) : null}
           <div className="edition__seg edition__seg--mode" role="group" aria-label="View">
