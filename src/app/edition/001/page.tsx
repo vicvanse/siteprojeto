@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
 import { PrintedEdition } from "@/components/edition/PrintedEdition";
-import { withBase } from "@/lib/base-path";
+import { FIRST_THING_DOWNLOADS, FIRST_THING_LANGS } from "@/data/artifacts";
 
 export const metadata: Metadata = {
   title: "First Thing · Printed edition",
   description:
-    "What Remains of the Journey / O Que Fica da Jornada. Object 001, two sheets in one blue ink.",
+    "What Remains of the Journey. Object 001, three sheets in one blue ink, in ten languages.",
 };
 
 export default function Edition001Page() {
@@ -14,12 +14,9 @@ export default function Edition001Page() {
       id="009"
       number="001"
       title="First Thing"
-      sheets={2}
-      langs={["en", "pt"]}
-      downloads={{
-        en: withBase("/downloads/what-remains-of-the-journey-en.pdf"),
-        pt: withBase("/downloads/o-que-fica-da-jornada-pt.pdf"),
-      }}
+      sheets={3}
+      langs={FIRST_THING_LANGS}
+      downloads={FIRST_THING_DOWNLOADS}
     />
   );
 }

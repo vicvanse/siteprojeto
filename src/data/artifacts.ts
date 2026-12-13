@@ -14,7 +14,17 @@ export type ArtifactKind = "booklet" | "essay" | "field-guide" | "extra";
 
 export type ArtifactStatus = "available" | "free" | "incubating" | "archived";
 
-export type ArtifactLang = "en" | "pt" | "es" | "fr" | "de" | "it" | "ja" | "ko";
+export type ArtifactLang =
+  | "en"
+  | "pt"
+  | "es"
+  | "fr"
+  | "de"
+  | "it"
+  | "ja"
+  | "ko"
+  | "zh-CN"
+  | "zh-TW";
 
 /** How an OBJECT exists in Papers / Vekon — only set when not the default. */
 export type ArtifactManifestation = "pdf" | "banner";
@@ -59,6 +69,33 @@ export type Artifact = {
   themes?: MessageKey[];
   /** Works cited, shown under the themes (i18n keys). */
   references?: MessageKey[];
+};
+
+/** Object 001 (internal 009): three sheets, one edition per site language. */
+export const FIRST_THING_LANGS: ArtifactLang[] = [
+  "en",
+  "pt",
+  "es",
+  "fr",
+  "it",
+  "de",
+  "ja",
+  "ko",
+  "zh-CN",
+  "zh-TW",
+];
+
+export const FIRST_THING_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
+  en: withBase("/downloads/what-remains-of-the-journey-en.pdf"),
+  pt: withBase("/downloads/o-que-fica-da-jornada-pt.pdf"),
+  es: withBase("/downloads/first-thing-001-es.pdf"),
+  fr: withBase("/downloads/first-thing-001-fr.pdf"),
+  it: withBase("/downloads/first-thing-001-it.pdf"),
+  de: withBase("/downloads/first-thing-001-de.pdf"),
+  ja: withBase("/downloads/first-thing-001-ja.pdf"),
+  ko: withBase("/downloads/first-thing-001-ko.pdf"),
+  "zh-CN": withBase("/downloads/first-thing-001-zh-CN.pdf"),
+  "zh-TW": withBase("/downloads/first-thing-001-zh-TW.pdf"),
 };
 
 export const featuredArtifact: Artifact = {
@@ -233,20 +270,17 @@ export const releaseArtifacts: Artifact[] = [
     kind: "essay",
     status: "free",
     format: "PDF",
-    pages: 2,
+    pages: 3,
     releaseDate: "07.11.26",
-    version: "1.0",
-    languages: ["en", "pt"],
+    version: "1.1",
+    languages: FIRST_THING_LANGS,
     manifestations: ["pdf", "banner"],
     relatedBannerId: "b004",
     description:
       "A life lasts about eighty years, but we only start remembering it around seven. This manifesto does that arithmetic and asks what to do with the time that is left.",
     cover: withBase("/covers/009-pasture.gif"),
     avatar: withBase("/avatars/009-heron-seal.png"),
-    downloads: {
-      en: withBase("/downloads/what-remains-of-the-journey-en.pdf"),
-      pt: withBase("/downloads/o-que-fica-da-jornada-pt.pdf"),
-    },
+    downloads: FIRST_THING_DOWNLOADS,
     edition: withBase("/edition/001"),
     themes: ["theme.time", "theme.memory", "theme.choice", "theme.self"],
     references: ["ref.augustine", "ref.seneca"],

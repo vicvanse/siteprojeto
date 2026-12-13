@@ -28,6 +28,8 @@ const LANG_LABEL: Record<ArtifactLang, string> = {
   it: "IT",
   ja: "JA",
   ko: "KO",
+  "zh-CN": "简",
+  "zh-TW": "繁",
 };
 
 function editionLangs(artifact: Artifact): ArtifactLang[] {
