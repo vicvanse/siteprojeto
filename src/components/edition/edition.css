@@ -65,13 +65,67 @@
   box-shadow: var(--ed-in);
 }
 
-.edition__seg--langs {
-  flex-wrap: wrap;
-  border-radius: 22px;
+/* Language: one button, with a small menu of the edition languages. */
+.edition__lang {
+  position: relative;
 }
 
-.edition__seg--langs button {
-  padding: 0 10px;
+.edition__lang-btn {
+  gap: 6px;
+}
+
+.edition__lang-caret {
+  font-size: 9px;
+  opacity: 0.6;
+}
+
+.edition__lang-menu {
+  position: absolute;
+  top: calc(100% + 8px);
+  right: 0;
+  z-index: 30;
+  min-width: 190px;
+  margin: 0;
+  padding: 6px;
+  list-style: none;
+  border-radius: 16px;
+  background: var(--ed-bg);
+  box-shadow: var(--ed-sm), 0 12px 28px rgba(0, 0, 0, 0.12);
+}
+
+.edition__lang-menu button {
+  display: flex;
+  align-items: center;
+  gap: 12px;
+  width: 100%;
+  min-height: 36px;
+  padding: 0 12px;
+  border: 0;
+  border-radius: 10px;
+  background: transparent;
+  color: #5d5f66;
+  font-family: var(--font-mono), ui-monospace, Menlo, monospace;
+  font-size: 10.5px;
+  letter-spacing: 0.08em;
+  text-align: left;
+  cursor: pointer;
+}
+
+.edition__lang-menu button b {
+  min-width: 2.2em;
+  font-weight: 600;
+  color: #1f1f22;
+}
+
+.edition__lang-menu button:hover,
+.edition__lang-menu button:focus-visible {
+  background: rgba(0, 0, 0, 0.05);
+}
+
+.edition__lang-menu button[aria-selected="true"] {
+  background: var(--ed-bg);
+  box-shadow: var(--ed-sm);
+  color: #1f1f22;
 }
 
 .edition__seg button,
@@ -347,6 +401,47 @@
 
   .edition__controls {
     justify-self: center;
+  }
+}
+
+/* Phone: back, language and PDF on one row, the object line small under it. */
+@media (max-width: 600px) {
+  .edition__bar {
+    grid-template-columns: auto minmax(0, 1fr);
+    grid-template-areas:
+      "back controls"
+      "id id";
+    gap: 6px 8px;
+    padding: 8px 10px 6px;
+    border-radius: 0 0 20px 20px;
+  }
+
+  .edition__brand,
+  .edition__brand-spacer {
+    display: none;
+  }
+
+  .edition__controls {
+    justify-self: end;
+    flex-wrap: nowrap;
+    gap: 6px;
+  }
+
+  .edition__id {
+    justify-self: center;
+    margin: 0;
+    padding: 0 0 2px;
+    border-radius: 0;
+    box-shadow: none;
+    font-size: 8.5px;
+    letter-spacing: 0.1em;
+    line-height: 1.4;
+  }
+
+  .edition__seg button,
+  .edition__btn {
+    min-height: 32px;
+    padding: 0 11px;
   }
 }
 
