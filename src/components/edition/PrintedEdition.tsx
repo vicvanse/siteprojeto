@@ -180,6 +180,16 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
   const c = COPY[lang];
   const pages = Array.from({ length: sheets }, (_, i) => i + 1);
   const src = (n: number) => withBase(`/editions/${id}/${lang}-${n}.jpg?v=${EDITION_REV}`);
+  /* Phones get the large files: the sheet is read by pinch-zooming, and the
+     browser does not swap in a sharper image after the zoom. */
+  const srcSet = (n: number) => {
+    const base = `/editions/${id}/${lang}-${n}`;
+    return [
+      `${withBase(`${base}.jpg?v=${EDITION_REV}`)} 1325w`,
+      `${withBase(`${base}-2x.webp?v=${EDITION_REV}`)} 2600w`,
+      `${withBase(`${base}-hd.webp?v=${EDITION_REV}`)} 4139w`,
+    ].join(", ");
+  };
   const pdf = downloads?.[lang] ?? downloads?.en;
 
   return (
@@ -270,6 +280,8 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img
                 src={src(n)}
+                srcSet={srcSet(n)}
+                sizes="(max-width: 820px) 300vw, 34vw"
                 alt={`${title}, ${c.sheet} ${ROMAN[n - 1]}`}
                 draggable={false}
               />
