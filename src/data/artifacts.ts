@@ -86,8 +86,8 @@ export const FIRST_THING_LANGS: ArtifactLang[] = [
 ];
 
 export const FIRST_THING_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  en: withBase("/downloads/what-remains-of-the-journey-en.pdf"),
-  pt: withBase("/downloads/o-que-fica-da-jornada-pt.pdf"),
+  en: withBase("/downloads/first-thing-001-en.pdf"),
+  pt: withBase("/downloads/first-thing-001-pt.pdf"),
   es: withBase("/downloads/first-thing-001-es.pdf"),
   fr: withBase("/downloads/first-thing-001-fr.pdf"),
   it: withBase("/downloads/first-thing-001-it.pdf"),
