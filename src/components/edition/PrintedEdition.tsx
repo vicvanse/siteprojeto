@@ -8,6 +8,9 @@ import { withBase } from "@/lib/base-path";
 
 type EditionLang = "en" | "pt" | "es" | "fr" | "it" | "de" | "ja" | "ko" | "zh-CN" | "zh-TW";
 
+/** Bump when the sheet images change, so no browser keeps an older copy. */
+const EDITION_REV = "2026-12-13";
+
 const LANG_LABEL: Partial<Record<EditionLang, string>> = { "zh-CN": "简", "zh-TW": "繁" };
 
 const LANG_NAME: Record<EditionLang, string> = {
@@ -176,7 +179,7 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
 
   const c = COPY[lang];
   const pages = Array.from({ length: sheets }, (_, i) => i + 1);
-  const src = (n: number) => withBase(`/editions/${id}/${lang}-${n}.jpg`);
+  const src = (n: number) => withBase(`/editions/${id}/${lang}-${n}.jpg?v=${EDITION_REV}`);
   const pdf = downloads?.[lang] ?? downloads?.en;
 
   return (
@@ -260,7 +263,7 @@ export function PrintedEdition({ id, number, title, sheets, langs, downloads }: 
           <figure key={n} className="edition__sheet">
             <Loupe
               className="edition__page"
-              hd={withBase(`/editions/${id}/${lang}-${n}-hd.webp`)}
+              hd={withBase(`/editions/${id}/${lang}-${n}-hd.webp?v=${EDITION_REV}`)}
               lo={src(n)}
               label={`${c.sheet} ${ROMAN[n - 1]}`}
             >
