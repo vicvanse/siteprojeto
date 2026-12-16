@@ -297,7 +297,7 @@ export const releaseArtifacts: Artifact[] = [
     slug: "cento-e-oitenta-noites",
     number: "002",
     title: "180 NOITES",
-    subtitle: "SISTEMA DE FORA, ESCOLHA DE DENTRO",
+    subtitle: "PESSOAS, E ESCOLHAS, COMO SISTEMAS",
     type: "booklet",
     kind: "essay",
     status: "free",
