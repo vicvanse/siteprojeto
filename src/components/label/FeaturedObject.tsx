@@ -54,9 +54,11 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
     artifact.status === "free" && artifact.downloads
       ? (artifact.downloads[language as ArtifactLang] ?? artifact.downloads.en)
       : undefined;
+  const pageCount =
+    artifact.pagesByLang?.[language as ArtifactLang] ?? artifact.pagesByLang?.en ?? artifact.pages ?? 0;
   const plaques = [
     `PDF`,
-    `${String(artifact.pages ?? 0).padStart(2, "0")} ${t("pages")}`,
+    `${String(pageCount).padStart(2, "0")} ${t("pages")}`,
     artifact.releaseDate ?? "—",
   ];
 
@@ -179,7 +181,7 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
                       {t("manifestations.pdfBooklet")}
                     </span>
                     <span className="manifestations__meta">
-                      {artifact.pages ?? 0} {t("pages").toLowerCase()}
+                      {pageCount} {t("pages").toLowerCase()}
                     </span>
                   </div>
                 </div>

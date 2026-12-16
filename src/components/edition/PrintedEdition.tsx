@@ -33,7 +33,8 @@ type Props = {
   /** Public object number shown in the bar (defaults to the folder id). */
   number?: string;
   title: string;
-  sheets: number;
+  /** Number of sheets/pages, or one count per language when editions differ. */
+  sheets: number | Partial<Record<EditionLang, number>>;
   /** Edition languages that have page images. */
   langs: EditionLang[];
   /** PDF per language, offered as download. */
@@ -213,7 +214,8 @@ export function PrintedEdition({
   }, [language, langs]);
 
   const c = COPY[lang];
-  const pages = Array.from({ length: sheets }, (_, i) => i + 1);
+  const count = typeof sheets === "number" ? sheets : (sheets[lang] ?? sheets.en ?? 0);
+  const pages = Array.from({ length: count }, (_, i) => i + 1);
   const src = (n: number) => withBase(`/editions/${id}/${lang}-${n}.${ext.lo}?v=${rev}`);
   const book = unit === "page";
   const word = book ? c.page : c.sheet;
@@ -318,7 +320,7 @@ export function PrintedEdition({
             </Loupe>
             <figcaption className="edition__cap">
               <span>
-                {word} {num(n)} / {num(sheets)}
+                {word} {num(n)} / {num(count)}
               </span>
               {format ? <span>{format}</span> : null}
             </figcaption>

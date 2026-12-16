@@ -66,7 +66,7 @@ export function OwnedObject({ artifact }: Props) {
     ? [artifact.format ?? "PNG", `BANNER / ${artifact.number}`, ownedStamp]
     : [
         artifact.format ?? "PDF",
-        `${String(artifact.pages ?? 0).padStart(2, "0")} ${t("pages")}`,
+        `${String(artifact.pagesByLang?.[editionLang] ?? artifact.pages ?? 0).padStart(2, "0")} ${t("pages")}`,
         LANG_LABEL[editionLang],
         ownedStamp,
       ];
