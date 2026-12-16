@@ -296,7 +296,7 @@ export const releaseArtifacts: Artifact[] = [
     id: "010",
     slug: "cento-e-oitenta-noites",
     number: "002",
-    title: "CENTO E OITENTA NOITES",
+    title: "180 NOITES",
     subtitle: "SISTEMA DE FORA, ESCOLHA DE DENTRO",
     type: "booklet",
     kind: "essay",
