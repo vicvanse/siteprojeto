@@ -307,7 +307,7 @@ export const releaseArtifacts: Artifact[] = [
     version: "1.0",
     languages: ["pt", "en"],
     description:
-      "“Disciplina” não explica nada: é só o nome que damos, depois, a quem voltou ao mesmo projeto muitas noites seguidas.",
+      "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. Este livro investiga por que temos essa sensação e o que se pode fazer, menos com força de vontade e mais com as condições das próximas noites.",
     cover: withBase("/covers/010-tigre.jpg"),
     smoothCover: true,
     thumb: withBase("/covers/010-tigre-thumb.jpg"),
