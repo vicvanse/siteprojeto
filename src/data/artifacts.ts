@@ -71,6 +71,10 @@ export type Artifact = {
   references?: MessageKey[];
   /** Cover is a painting/photo, not pixel art: draw it smooth. */
   smoothCover?: boolean;
+  /** Tighter crop of the cover for small tiles (releases, collection). */
+  thumb?: string;
+  /** Looping silent video over the featured cover (still with reduced motion). */
+  coverVideo?: string;
 };
 
 /** Object 001 (internal 009): three sheets, one edition per site language. */
@@ -288,12 +292,12 @@ export const releaseArtifacts: Artifact[] = [
     references: ["ref.augustine", "ref.seneca"],
   },
   {
-    /* Public number 002. Edition in Portuguese only. */
+    /* Public number 002. Editions in Portuguese and English. */
     id: "010",
     slug: "cento-e-oitenta-noites",
     number: "002",
-    title: "CENTO E OITENTA NOITES",
-    subtitle: "SISTEMA DE FORA, ESCOLHA DE DENTRO",
+    title: "180 NOITES",
+    subtitle: "PESSOAS E ESCOLHAS COMO SISTEMAS",
     type: "booklet",
     kind: "essay",
     status: "free",
@@ -301,16 +305,18 @@ export const releaseArtifacts: Artifact[] = [
     pages: 105,
     releaseDate: "16.12.26",
     version: "1.0",
-    languages: ["pt"],
+    languages: ["pt", "en"],
     description:
-      "Uma terça à noite, um sofá, o telefone de um lado e um caderno aberto do outro. Seis meses têm cerca de cento e oitenta noites assim.",
+      "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. Este livro investiga por que temos essa sensação e o que se pode fazer, menos com força de vontade e mais com as condições das próximas noites.",
     cover: withBase("/covers/010-tigre.jpg"),
     smoothCover: true,
+    thumb: withBase("/covers/010-tigre-thumb.jpg"),
+    coverVideo: withBase("/covers/010-tigre.mp4"),
     avatar: withBase("/avatars/009-heron-seal.png"),
-    /* Only the Portuguese edition exists; every language gets it. */
+    /* Portuguese and English; every other language gets the English one. */
     downloads: {
       pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf"),
-      en: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf"),
+      en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf"),
     },
     themes: ["theme.habit", "theme.choice", "theme.freeWill", "theme.systems"],
     references: ["ref.granovetter", "ref.polya", "ref.homer", "ref.sapolsky"],

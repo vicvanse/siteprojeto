@@ -4690,3 +4690,14 @@ a.owned-btn {
 .artwork--smooth .artwork__cover {
   image-rendering: auto !important;
 }
+
+/* Looping cover video sits over the still; with reduced motion only the still shows. */
+.artwork__video {
+  image-rendering: auto;
+  pointer-events: none;
+}
+@media (prefers-reduced-motion: reduce) {
+  .artwork__video {
+    display: none;
+  }
+}
