@@ -59,7 +59,7 @@ create policy "papers: free objects are public"
 revoke all on table public.papers_free_objects from anon, authenticated;
 grant select on table public.papers_free_objects to anon, authenticated;
 
-insert into public.papers_free_objects (object_id) values ('009')
+insert into public.papers_free_objects (object_id) values ('009'), ('010')
 on conflict do nothing;
 
 -- O usuário só lê as próprias posses e só se dá objetos grátis.
