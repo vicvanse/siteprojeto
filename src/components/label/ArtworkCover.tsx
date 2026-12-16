@@ -25,7 +25,7 @@ export function ArtworkCover({ artifact, size = "featured" }: Props) {
 
   return (
     <div
-      className={`artwork artwork--${size}${hasCover ? " artwork--media" : ""}${isGuide ? " artwork--guide" : ""}`}
+      className={`artwork artwork--${size}${hasCover ? " artwork--media" : ""}${isGuide ? " artwork--guide" : ""}${artifact.smoothCover ? " artwork--smooth" : ""}`}
       aria-hidden
     >
       {artifact.cover ? (

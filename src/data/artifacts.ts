@@ -69,6 +69,8 @@ export type Artifact = {
   themes?: MessageKey[];
   /** Works cited, shown under the themes (i18n keys). */
   references?: MessageKey[];
+  /** Cover is a painting/photo, not pixel art: draw it smooth. */
+  smoothCover?: boolean;
 };
 
 /** Object 001 (internal 009): three sheets, one edition per site language. */
@@ -285,6 +287,34 @@ export const releaseArtifacts: Artifact[] = [
     themes: ["theme.time", "theme.memory", "theme.choice", "theme.self"],
     references: ["ref.augustine", "ref.seneca"],
   },
+  {
+    /* Public number 002. Edition in Portuguese only. */
+    id: "010",
+    slug: "cento-e-oitenta-noites",
+    number: "002",
+    title: "CENTO E OITENTA NOITES",
+    subtitle: "SISTEMA DE FORA, ESCOLHA DE DENTRO",
+    type: "booklet",
+    kind: "essay",
+    status: "free",
+    format: "PDF",
+    pages: 105,
+    releaseDate: "16.12.26",
+    version: "1.0",
+    languages: ["pt"],
+    description:
+      "Uma terça à noite, um sofá, o telefone de um lado e um caderno aberto do outro. Seis meses têm cerca de cento e oitenta noites assim.",
+    cover: withBase("/covers/010-tigre.jpg"),
+    smoothCover: true,
+    avatar: withBase("/avatars/009-heron-seal.png"),
+    /* Only the Portuguese edition exists; every language gets it. */
+    downloads: {
+      pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf"),
+      en: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf"),
+    },
+    themes: ["theme.habit", "theme.choice", "theme.freeWill", "theme.systems"],
+    references: ["ref.granovetter", "ref.polya", "ref.homer", "ref.sapolsky"],
+  },
 ];
 
 /** Banner / asset extras — not publications; counted separately. */
@@ -340,7 +370,7 @@ export const extraArtifacts: Artifact[] = [
  * Objects that are live on the site. The others stay defined here (and in git)
  * so they can come back by adding their id.
  */
-const PUBLISHED_IDS = new Set(["009"]);
+const PUBLISHED_IDS = new Set(["009", "010"]);
 const PUBLISHED_EXTRAS = new Set(["b004"]);
 
 /** Publications shown in Gallery / Releases. */
