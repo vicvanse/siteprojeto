@@ -479,3 +479,17 @@
   font-size: 9.5px;
   letter-spacing: 0.08em;
 }
+
+/* A book: in spreads the first page sits alone on the right, so odd pages
+   fall on the right like an open book. Narrow screens use one column. */
+.edition__stage--book[data-mode="spreads"] {
+  gap: 34px 18px;
+}
+.edition__stage--book[data-mode="spreads"] > .edition__sheet:first-child {
+  grid-column: 2;
+}
+@media (max-width: 820px) {
+  .edition__stage--book[data-mode="spreads"] > .edition__sheet:first-child {
+    grid-column: auto;
+  }
+}
