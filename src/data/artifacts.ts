@@ -42,6 +42,8 @@ export type Artifact = {
   currency?: "BRL" | "USD";
   format?: string;
   pages?: number;
+  /** Page count per edition language, when editions differ. */
+  pagesByLang?: Partial<Record<ArtifactLang, number>>;
   releaseDate?: string;
   description?: string;
   version?: string;
@@ -102,6 +104,16 @@ export const FIRST_THING_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
   ko: withBase("/downloads/first-thing-001-ko.pdf"),
   "zh-CN": withBase("/downloads/first-thing-001-zh-CN.pdf"),
   "zh-TW": withBase("/downloads/first-thing-001-zh-TW.pdf"),
+};
+
+/** Object 002 (internal 010): a 105-page book, in Portuguese and English. */
+export const ONE_EIGHTY_LANGS: ArtifactLang[] = ["pt", "en"];
+
+export const ONE_EIGHTY_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 104, en: 106 };
+
+export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
+  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=27"),
+  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=3"),
 };
 
 export const featuredArtifact: Artifact = {
@@ -302,10 +314,11 @@ export const releaseArtifacts: Artifact[] = [
     kind: "essay",
     status: "free",
     format: "PDF",
-    pages: 105,
+    pages: 104,
+    pagesByLang: ONE_EIGHTY_PAGES,
     releaseDate: "16.12.26",
     version: "1.0",
-    languages: ["pt", "en"],
+    languages: ONE_EIGHTY_LANGS,
     description:
       "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. Este livro investiga por que temos essa sensação e o que se pode fazer, menos com força de vontade e mais com as condições das próximas noites.",
     cover: withBase("/covers/010-tigre.jpg"),
@@ -314,10 +327,8 @@ export const releaseArtifacts: Artifact[] = [
     coverVideo: withBase("/covers/010-tigre.mp4"),
     avatar: withBase("/avatars/009-heron-seal.png"),
     /* Portuguese and English; every other language gets the English one. */
-    downloads: {
-      pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf"),
-      en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf"),
-    },
+    downloads: ONE_EIGHTY_DOWNLOADS,
+    edition: withBase("/edition/002"),
     themes: ["theme.habit", "theme.choice", "theme.freeWill", "theme.systems"],
     references: ["ref.granovetter", "ref.polya", "ref.homer", "ref.sapolsky"],
   },
