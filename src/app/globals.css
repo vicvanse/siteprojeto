@@ -4685,3 +4685,8 @@ a.get-btn {
 a.owned-btn {
   text-decoration: none;
 }
+
+/* Painted or photographed covers (not pixel art) are drawn smooth. */
+.artwork--smooth .artwork__cover {
+  image-rendering: auto !important;
+}
