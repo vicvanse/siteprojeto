@@ -36,17 +36,24 @@ function editionLangs(artifact: Artifact): ArtifactLang[] {
   return artifact.languages?.length ? artifact.languages : ["en"];
 }
 
+/** The reader's language when the object has it, else English, else the first. */
+function preferredLang(artifact: Artifact, language: string): ArtifactLang {
+  const langs = editionLangs(artifact);
+  if (langs.includes(language as ArtifactLang)) return language as ArtifactLang;
+  return langs.includes("en") ? "en" : langs[0]!;
+}
+
 /**
  * Collection reader — personal exemplar, not a product card.
  * OPEN primary, DOWNLOAD secondary; OWNED + copy sheet instead of GET/price.
  */
 export function OwnedObject({ artifact }: Props) {
   const { email } = useAccess();
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const titleRef = useRef<HTMLDivElement>(null);
   const [titleH, setTitleH] = useState(0);
   const langs = editionLangs(artifact);
-  const [editionLang, setEditionLang] = useState<ArtifactLang>(() => langs[0]!);
+  const [editionLang, setEditionLang] = useState<ArtifactLang>(() => preferredLang(artifact, language));
   const descKey = artifactDescriptionKey(artifact.id);
   const description = descKey ? t(descKey) : artifact.description;
   const copy = personalCopy(email ?? "guest", artifact.id, artifact.version ?? "1.0");
@@ -65,8 +72,8 @@ export function OwnedObject({ artifact }: Props) {
       ];
 
   useLayoutEffect(() => {
-    setEditionLang(editionLangs(artifact)[0]!);
-  }, [artifact]);
+    setEditionLang(preferredLang(artifact, language));
+  }, [artifact, language]);
 
   useLayoutEffect(() => {
     const el = titleRef.current;
@@ -139,6 +146,15 @@ export function OwnedObject({ artifact }: Props) {
                     <a
                       className="owned-btn owned-btn--primary"
                       href={`${artifact.edition}${editionLang === "pt" ? "?lang=pt" : ""}`}
+                    >
+                      {openActionLabel(artifact.kind)}
+                    </a>
+                  ) : pdfHref ? (
+                    <a
+                      className="owned-btn owned-btn--primary"
+                      href={pdfHref}
+                      target="_blank"
+                      rel="noopener"
                     >
                       {openActionLabel(artifact.kind)}
                     </a>

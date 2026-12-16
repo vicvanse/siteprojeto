@@ -32,11 +32,26 @@ export function ArtworkCover({ artifact, size = "featured" }: Props) {
         // eslint-disable-next-line @next/next/no-img-element
         <img
           className="artwork__cover"
-          src={artifact.cover}
+          src={size === "release" && artifact.thumb ? artifact.thumb : artifact.cover}
           alt=""
           draggable={false}
           decoding="async"
           {...(size === "featured" ? { fetchPriority: "high" as const } : {})}
+        />
+      ) : null}
+
+      {size === "featured" && artifact.coverVideo ? (
+        <video
+          key={artifact.coverVideo}
+          className="artwork__cover artwork__video"
+          src={artifact.coverVideo}
+          poster={artifact.cover}
+          autoPlay
+          muted
+          loop
+          playsInline
+          preload="metadata"
+          disablePictureInPicture
         />
       ) : null}
 

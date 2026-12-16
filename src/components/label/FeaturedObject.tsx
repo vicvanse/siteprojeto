@@ -129,10 +129,11 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
                 </span>
                 {freeDownload ? (
                   <a
-                    className={artifact.edition ? "read-btn" : "get-btn"}
+                    className="read-btn"
                     href={freeDownload}
                     target="_blank"
                     rel="noopener"
+                    download={artifact.edition ? undefined : ""}
                     onClick={() => {
                       /* Signed in: the free object also joins the Collection. */
                       if (authenticated) {
@@ -145,12 +146,17 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
                     {t("get")}
                   </a>
                 ) : (
-                  <button type="button" className={artifact.edition ? "read-btn" : "get-btn"} onClick={handleGet}>
+                  <button type="button" className={artifact.edition || freeDownload ? "read-btn" : "get-btn"} onClick={handleGet}>
                     {t("get")}
                   </button>
                 )}
                 {artifact.edition ? (
                   <a className="get-btn" href={artifact.edition}>
+                    {t("read")}
+                  </a>
+                ) : freeDownload ? (
+                  /* No page-by-page edition: READ opens the PDF in the browser. */
+                  <a className="get-btn" href={freeDownload} target="_blank" rel="noopener">
                     {t("read")}
                   </a>
                 ) : null}

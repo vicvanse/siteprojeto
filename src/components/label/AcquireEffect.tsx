@@ -88,7 +88,12 @@ export function AcquireEffect() {
         <div className="acquire__cover">
           {item.cover ? (
             /* eslint-disable-next-line @next/next/no-img-element */
-            <img src={item.cover} alt="" draggable={false} />
+            <img
+              src={item.thumb ?? item.cover}
+              alt=""
+              draggable={false}
+              style={item.smoothCover ? { imageRendering: "auto" } : undefined}
+            />
           ) : null}
           {item.avatar ? (
             <span className="acquire__seal" aria-hidden>
