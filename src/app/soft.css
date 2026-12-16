@@ -496,18 +496,9 @@ html:root .label-header__logo.vk-wm{--wm-h:40px;height:var(--wm-h)!important;wid
    frame (the card's entrance animation otherwise paints over it). */
 html:root .label-header:has(.accent-swatches-panel--open){position:relative;z-index:60}
 
-/* ---- Mobile: lighter gray (16/12/2026). Desktop keeps #e6e7eb. ---- */
+/* ---- Mobile: lighter gray on the Vekon home only (16/12/2026).
+   Papers keeps #e6e7eb; desktop unchanged. ---- */
 @media (max-width:900px){
-html:root{--sb:#eef0f3;--sd:#cbced5}
-html:root .viewport--missing .artifact-frame__shell,html:root .viewport--missing .object-stack__body{--sb:#eef0f3;--sd:#cbced5;background:#eef0f3!important}
-html:root .viewport--missing .manifestations__item{background:#eef0f3}
-.site-intro,.site-intro__disc,.acquire__plate,.acquire__cover{background:#eef0f3}
-.acquire__plate{box-shadow:12px 12px 26px #cbced5,-12px -12px 26px #fff}
-.acquire__cover{box-shadow:inset 4px 4px 10px #cbced5,inset -4px -4px 10px #fff}
-@keyframes papers-press{
-  0%{box-shadow:inset 10px 10px 22px #cbced5,inset -10px -10px 22px #fff}
-  45%{box-shadow:inset 0 0 0 #cbced5,inset 0 0 0 #fff}
-  55%{box-shadow:0 0 0 #cbced5,0 0 0 #fff}
-  100%{box-shadow:14px 14px 30px #cbced5,-14px -14px 30px #fff}
-}
+html:root:has(.vekon-home){--sb:#eef0f3;--sd:#cbced5}
+html:root:has(.vekon-home) .site-intro,html:root:has(.vekon-home) .site-intro__disc{background:#eef0f3}
 }
