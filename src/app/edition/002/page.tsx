@@ -21,7 +21,7 @@ export default function Edition002Page() {
       format={null}
       ext={{ lo: "webp", hd: "webp" }}
       size={[1100, 1552]}
-      rev="2026-12-17b"
+      rev="2026-12-17c"
     />
   );
 }
