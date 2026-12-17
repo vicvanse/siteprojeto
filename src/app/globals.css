@@ -4710,3 +4710,13 @@ a.owned-btn {
 .artwork--light .artwork__code {
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.55);
 }
+
+/* Paper covers (a book's own cover, with its own lettering) carry no veil and no
+   kind label: the label would sit on top of the cover's title. */
+.artwork--paper {
+  background: #fdfdfb;
+}
+.artwork--paper .artwork__veil,
+.artwork--paper .artwork__code {
+  display: none;
+}

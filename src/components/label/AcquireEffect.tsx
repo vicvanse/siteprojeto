@@ -1,7 +1,7 @@
 "use client";
 
 import { useEffect, useRef, useState } from "react";
-import type { Artifact } from "@/data/artifacts";
+import { artifactCover, type Artifact } from "@/data/artifacts";
 import { useLanguage } from "@/components/LanguageProvider";
 import { artifactSubtitleKey, localizedTitle } from "@/lib/i18n";
 
@@ -17,7 +17,7 @@ type Phase = "in" | "stamp" | "fly" | "out";
  * onto it ("Acquired"), then the plate shrinks into the Collection tab.
  */
 export function AcquireEffect() {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
   const [item, setItem] = useState<Artifact | null>(null);
   const [phase, setPhase] = useState<Phase>("in");
   const [fly, setFly] = useState<{ x: number; y: number } | null>(null);
@@ -86,10 +86,10 @@ export function AcquireEffect() {
         }
       >
         <div className="acquire__cover">
-          {item.cover ? (
+          {artifactCover(item, language) ? (
             /* eslint-disable-next-line @next/next/no-img-element */
             <img
-              src={item.thumb ?? item.cover}
+              src={item.thumb ?? artifactCover(item, language)}
               alt=""
               draggable={false}
               style={item.smoothCover ? { imageRendering: "auto" } : undefined}

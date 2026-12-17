@@ -61,6 +61,8 @@ export type Artifact = {
   relatedBannerId?: string;
   /** Banner used as cover art (temporary stand-in). */
   cover?: string;
+  /** Cover per edition language, when editions differ (falls back to English, then `cover`). */
+  coverByLang?: Partial<Record<ArtifactLang, string>>;
   /** Avatar overlaid on cover (temporary stand-in). */
   avatar?: string;
   /** PDF per edition language (falls back to English). */
@@ -75,6 +77,8 @@ export type Artifact = {
   smoothCover?: boolean;
   /** Light cover (open sky): no dark veil over it. */
   lightCover?: boolean;
+  /** Paper-white cover with its own lettering (a book's cover): no veil and no kind label over it. */
+  paperCover?: boolean;
   /** Tighter crop of the cover for small tiles (releases, collection). */
   thumb?: string;
   /** Looping silent video over the featured cover (still with reduced motion). */
@@ -112,6 +116,12 @@ export const FIRST_THING_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
 export const ONE_EIGHTY_LANGS: ArtifactLang[] = ["pt", "en"];
 
 export const ONE_EIGHTY_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 109, en: 111 };
+
+/** The book's own cover, recomposed as a square: one per edition language. */
+export const ONE_EIGHTY_COVERS: Partial<Record<ArtifactLang, string>> = {
+  pt: withBase("/covers/010-noites-capa-pt.png"),
+  en: withBase("/covers/010-noites-capa-en.png"),
+};
 
 export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
   pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=37"),
@@ -323,10 +333,11 @@ export const releaseArtifacts: Artifact[] = [
     languages: ONE_EIGHTY_LANGS,
     description:
       "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa quase sempre leve adiante o que se propôs, e outra quase nunca? Este livro olha para as pessoas como sistemas, sem tirar delas a escolha.",
-    /* Animated pixel art (9 s loop), drawn in blocks like 001's GIF. */
-    cover: withBase("/covers/010-gaivota-v4.gif"),
-    lightCover: true,
-    thumb: withBase("/covers/010-gaivota-v4-thumb.gif"),
+    /* The book's cover as a square; Portuguese by default, English for every other language. */
+    cover: withBase("/covers/010-noites-capa-pt.png"),
+    coverByLang: ONE_EIGHTY_COVERS,
+    smoothCover: true,
+    paperCover: true,
     avatar: withBase("/avatars/009-heron-seal.png"),
     /* Portuguese and English; every other language gets the English one. */
     downloads: ONE_EIGHTY_DOWNLOADS,
@@ -500,4 +511,11 @@ export function downloadActionLabel(kind: ArtifactKind): string {
     default:
       return "PDF ↓";
   }
+}
+
+/** Cover for a site language: that edition's, else the English one, else the default. */
+export function artifactCover(artifact: Artifact, language: string): string | undefined {
+  return (
+    artifact.coverByLang?.[language as ArtifactLang] ?? artifact.coverByLang?.en ?? artifact.cover
+  );
 }

@@ -1,6 +1,6 @@
 "use client";
 
-import type { Artifact } from "@/data/artifacts";
+import { artifactCover, type Artifact } from "@/data/artifacts";
 import { useLanguage } from "@/components/LanguageProvider";
 import { kindKey } from "@/lib/i18n";
 import { withBase } from "@/lib/base-path";
@@ -16,23 +16,24 @@ type Props = {
  * Native <img> + pixelated rendering — Next/Image re-encode blurs pixel banners.
  */
 export function ArtworkCover({ artifact, size = "featured" }: Props) {
-  const { t } = useLanguage();
+  const { t, language } = useLanguage();
+  const cover = artifactCover(artifact, language);
   const isGuide = artifact.kind === "field-guide";
   const label = t(kindKey(artifact.kind));
-  const hasCover = Boolean(artifact.cover);
+  const hasCover = Boolean(cover);
   const avatarPx = 72;
   const showAvatar = size === "featured";
 
   return (
     <div
-      className={`artwork artwork--${size}${hasCover ? " artwork--media" : ""}${isGuide ? " artwork--guide" : ""}${artifact.smoothCover ? " artwork--smooth" : ""}${artifact.lightCover ? " artwork--light" : ""}`}
+      className={`artwork artwork--${size}${hasCover ? " artwork--media" : ""}${isGuide ? " artwork--guide" : ""}${artifact.smoothCover ? " artwork--smooth" : ""}${artifact.lightCover ? " artwork--light" : ""}${artifact.paperCover ? " artwork--paper" : ""}`}
       aria-hidden
     >
-      {artifact.cover ? (
+      {cover ? (
         // eslint-disable-next-line @next/next/no-img-element
         <img
           className="artwork__cover"
-          src={size === "release" && artifact.thumb ? artifact.thumb : artifact.cover}
+          src={size === "release" && artifact.thumb ? artifact.thumb : cover}
           alt=""
           draggable={false}
           decoding="async"
@@ -45,7 +46,7 @@ export function ArtworkCover({ artifact, size = "featured" }: Props) {
           key={artifact.coverVideo}
           className="artwork__cover artwork__video"
           src={artifact.coverVideo}
-          poster={artifact.cover}
+          poster={cover}
           autoPlay
           muted
           loop
