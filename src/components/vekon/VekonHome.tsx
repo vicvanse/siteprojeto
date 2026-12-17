@@ -346,11 +346,6 @@ export function VekonHome() {
               <span className="vh-mark__disc vh-scene__sun">
                 <LivingRingMark className="vh-mark__ring" />
               </span>
-              {/* Two clouds drift at the height of the sun, behind the range. */}
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="vh-scene__cloud vh-scene__cloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" width={760} height={259} draggable={false} />
-              {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="vh-scene__cloud vh-scene__cloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" width={640} height={297} draggable={false} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="vh-scene__mountains" src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
