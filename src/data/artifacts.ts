@@ -73,6 +73,8 @@ export type Artifact = {
   references?: MessageKey[];
   /** Cover is a painting/photo, not pixel art: draw it smooth. */
   smoothCover?: boolean;
+  /** Light cover (open sky): no dark veil over it. */
+  lightCover?: boolean;
   /** Tighter crop of the cover for small tiles (releases, collection). */
   thumb?: string;
   /** Looping silent video over the featured cover (still with reduced motion). */
@@ -321,10 +323,10 @@ export const releaseArtifacts: Artifact[] = [
     languages: ONE_EIGHTY_LANGS,
     description:
       "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa acabe trabalhando nos próprios projetos quase sempre e outra quase nunca?",
-    /* Pixel art enlarged 8× in whole blocks, so it can be drawn smooth. */
-    cover: withBase("/covers/010-gaivota.png"),
-    smoothCover: true,
-    thumb: withBase("/covers/010-gaivota-thumb.png"),
+    /* Animated pixel art (9 s loop), drawn in blocks like 001's GIF. */
+    cover: withBase("/covers/010-gaivota.gif"),
+    lightCover: true,
+    thumb: withBase("/covers/010-gaivota-thumb.gif"),
     avatar: withBase("/avatars/009-heron-seal.png"),
     /* Portuguese and English; every other language gets the English one. */
     downloads: ONE_EIGHTY_DOWNLOADS,
