@@ -124,8 +124,8 @@ export const ONE_EIGHTY_COVERS: Partial<Record<ArtifactLang, string>> = {
 };
 
 export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=37"),
-  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=13"),
+  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=38"),
+  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=14"),
 };
 
 export const featuredArtifact: Artifact = {
