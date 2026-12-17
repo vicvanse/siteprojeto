@@ -109,11 +109,11 @@ export const FIRST_THING_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
 /** Object 002 (internal 010): a 105-page book, in Portuguese and English. */
 export const ONE_EIGHTY_LANGS: ArtifactLang[] = ["pt", "en"];
 
-export const ONE_EIGHTY_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 104, en: 106 };
+export const ONE_EIGHTY_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 102, en: 103 };
 
 export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=27"),
-  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=3"),
+  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=30"),
+  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=6"),
 };
 
 export const featuredArtifact: Artifact = {
@@ -314,7 +314,7 @@ export const releaseArtifacts: Artifact[] = [
     kind: "essay",
     status: "free",
     format: "PDF",
-    pages: 104,
+    pages: 102,
     pagesByLang: ONE_EIGHTY_PAGES,
     releaseDate: "16.12.26",
     version: "1.0",
