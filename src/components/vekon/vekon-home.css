@@ -1186,3 +1186,8 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 @media (max-width:900px){
   html .vekon-home .vh-hero .vh-body-tail{background:var(--papers-accent,#151515)!important;color:#f7f7f5!important}
 }
+/* Mobile: the scene's disc holds the ink sun instead of the Living Ring. */
+@media (max-width:900px){
+  .vh-scene .vh-scene__sun{display:grid;place-items:center}
+  .vh-scene__sunink{display:block;width:72%;height:72%;object-fit:contain;pointer-events:none;-webkit-user-select:none;user-select:none}
+}
