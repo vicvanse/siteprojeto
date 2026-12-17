@@ -322,7 +322,7 @@ export const releaseArtifacts: Artifact[] = [
     version: "1.0",
     languages: ONE_EIGHTY_LANGS,
     description:
-      "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa acabe trabalhando nos próprios projetos quase sempre e outra quase nunca?",
+      "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa quase sempre leve adiante o que se propôs, e outra quase nunca? Este livro olha para as pessoas como sistemas, sem tirar delas a escolha.",
     /* Animated pixel art (9 s loop), drawn in blocks like 001's GIF. */
     cover: withBase("/covers/010-gaivota-v4.gif"),
     lightCover: true,
