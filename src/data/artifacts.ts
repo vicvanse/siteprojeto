@@ -112,8 +112,8 @@ export const ONE_EIGHTY_LANGS: ArtifactLang[] = ["pt", "en"];
 export const ONE_EIGHTY_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 102, en: 103 };
 
 export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=30"),
-  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=6"),
+  pt: withBase("/downloads/cento-e-oitenta-noites-002-pt.pdf?v=33"),
+  en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=9"),
 };
 
 export const featuredArtifact: Artifact = {
@@ -321,10 +321,10 @@ export const releaseArtifacts: Artifact[] = [
     languages: ONE_EIGHTY_LANGS,
     description:
       "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa acabe trabalhando nos próprios projetos quase sempre e outra quase nunca?",
-    cover: withBase("/covers/010-tigre.jpg"),
+    /* Pixel art enlarged 8× in whole blocks, so it can be drawn smooth. */
+    cover: withBase("/covers/010-gaivota.png"),
     smoothCover: true,
-    thumb: withBase("/covers/010-tigre-thumb.jpg"),
-    coverVideo: withBase("/covers/010-tigre.mp4"),
+    thumb: withBase("/covers/010-gaivota-thumb.png"),
     avatar: withBase("/avatars/009-heron-seal.png"),
     /* Portuguese and English; every other language gets the English one. */
     downloads: ONE_EIGHTY_DOWNLOADS,
