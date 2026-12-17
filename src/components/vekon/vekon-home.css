@@ -1121,3 +1121,10 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   55%{box-shadow:0 0 0 #cbced5,0 0 0 #fff}
   100%{box-shadow:10px 10px 22px #cbced5,-10px -10px 22px #fff}
 }
+
+/* Mobile: the opening sentence ("You get about eighty years…") looks like
+   Papers' "Short texts, kept as objects.": Geist 800, upper case, dark ink. */
+@media (max-width:900px){
+  .vekon-home .vh-body-head{font-family:var(--font-sans),var(--font-cjk),system-ui,sans-serif;font-style:normal;font-weight:800;
+    font-size:1.4rem;line-height:1.05;letter-spacing:-.01em;text-transform:uppercase;color:#1f1f1f;font-size-adjust:none}
+}
