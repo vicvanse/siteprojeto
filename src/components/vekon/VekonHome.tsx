@@ -346,10 +346,23 @@ export function VekonHome() {
               <span className="vh-mark__disc vh-scene__sun">
                 <LivingRingMark className="vh-mark__ring" />
               </span>
+              {/* Two clouds drift at the height of the sun, behind the range. */}
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="vh-scene__mountains" src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
+              <img className="vh-scene__cloud vh-scene__cloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" width={760} height={259} draggable={false} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
-              <img className="vh-scene__heron" src={withBase("/vekon/scene-heron.webp")} alt="" width={600} height={584} draggable={false} />
+              <img className="vh-scene__cloud vh-scene__cloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" width={640} height={297} draggable={false} />
+              {/* The range and the heron take the color picked in the top bar:
+                  a layer in that color, cut to the drawing, blended over it. */}
+              <span className="vh-scene__mountains vh-ink">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
+                <span className="vh-ink__tint" style={{ ["--ink-src" as string]: `url(${withBase("/vekon/scene-mountains.webp")})` }} />
+              </span>
+              <span className="vh-scene__heron vh-ink">
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img src={withBase("/vekon/scene-heron.webp")} alt="" width={600} height={584} draggable={false} />
+                <span className="vh-ink__tint" style={{ ["--ink-src" as string]: `url(${withBase("/vekon/scene-heron.webp")})` }} />
+              </span>
             </div>
           </figure>
           <figure className="vh-mark">
@@ -529,13 +542,6 @@ export function VekonHome() {
         </svg>
       </div>
       <p className="vh-foot">Vekon · Memory · Personas</p>
-      {/* Mobile: the maned wolf with the clouds, under the rule */}
-      <figure className="vh-medal vh-medal--emblem vh-medal--top vh-medal--wolf" aria-label="Maned wolf howling at a black sun">
-        <img className="vh-mcloud vh-mcloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" aria-hidden width={760} height={259} />
-        <img className="vh-mcloud vh-mcloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" aria-hidden width={640} height={297} />
-        {/* eslint-disable-next-line @next/next/no-img-element */}
-        <img className="vh-wolf" src={withBase("/vekon/wolf-sun-ink.webp")} alt="" width={760} height={760} loading="eager" draggable={false} />
-      </figure>
       {/* Mobile: the closing stamp */}
       <div className="vh-seal" aria-hidden>
         <p className="vh-seal__main">{t("home.seal")}</p>
