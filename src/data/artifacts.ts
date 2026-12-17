@@ -324,9 +324,9 @@ export const releaseArtifacts: Artifact[] = [
     description:
       "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa acabe trabalhando nos próprios projetos quase sempre e outra quase nunca?",
     /* Animated pixel art (9 s loop), drawn in blocks like 001's GIF. */
-    cover: withBase("/covers/010-gaivota-v2.gif"),
+    cover: withBase("/covers/010-gaivota-v3.gif"),
     lightCover: true,
-    thumb: withBase("/covers/010-gaivota-v2-thumb.gif"),
+    thumb: withBase("/covers/010-gaivota-v3-thumb.gif"),
     avatar: withBase("/avatars/009-heron-seal.png"),
     /* Portuguese and English; every other language gets the English one. */
     downloads: ONE_EIGHTY_DOWNLOADS,
