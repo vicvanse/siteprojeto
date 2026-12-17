@@ -4,7 +4,7 @@ import { useEffect, useRef, useState, type CSSProperties } from "react";
 import { useLanguage } from "@/components/LanguageProvider";
 import { LANGUAGES, LANGUAGE_INITIALS, LANGUAGE_NAMES, type Language } from "@/lib/i18n";
 import { withBase } from "@/lib/base-path";
-import { ACCENT_PALETTES, ACCENT_ORDER, type AccentHue } from "@/lib/accent";
+import { ACCENT_PALETTES, ACCENT_ORDER, applyAccentToDocument, type AccentHue } from "@/lib/accent";
 import { LivingRingMark } from "@/components/label/LivingRingMark";
 import { LivingDial } from "@/components/vekon/LivingDial";
 import { useAccent } from "@/components/AccentProvider";
@@ -110,8 +110,24 @@ function LangCircle() {
 
 /** Mobile header: the Papers color, beside the language. Tap to open the
  *  colors (same choice as in Papers). */
+/** On the Vekon home, a first visit (no color picked yet) opens in light
+ *  grey; Papers keeps its own default. Picking a color saves it as usual. */
+const HOME_FIRST_HUE: AccentHue = "silver";
+
+function useHomeAccent() {
+  const { hue, setHue, ready, chosen } = useAccent();
+  const shown: AccentHue = chosen ? hue : HOME_FIRST_HUE;
+  useEffect(() => {
+    if (!ready || chosen) return;
+    applyAccentToDocument(HOME_FIRST_HUE);
+    // Leaving the home without picking: give the page back its own default.
+    return () => applyAccentToDocument(hue);
+  }, [ready, chosen, hue]);
+  return { hue: shown, setHue, ready };
+}
+
 function ColorDot() {
-  const { hue, setHue, ready } = useAccent();
+  const { hue, setHue, ready } = useHomeAccent();
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLSpanElement>(null);
   useEffect(() => {
@@ -275,7 +291,7 @@ export function VekonHome() {
   useScrollReveal();
   const doorColors = useDoorColors();
   /* The color picked in Papers (same site, so the same saved choice). */
-  const { hue, ready: accentReady } = useAccent();
+  const { hue, ready: accentReady } = useHomeAccent();
   const papersAccent = accentReady ? ACCENT_PALETTES[hue] : null;
 
   return (

@@ -21,6 +21,8 @@ type AccentContextValue = {
   hue: AccentHue;
   setHue: (hue: AccentHue) => void;
   ready: boolean;
+  /** True once the visitor has a color of their own (saved or just picked). */
+  chosen: boolean;
 };
 
 const AccentContext = createContext<AccentContextValue | null>(null);
@@ -29,30 +31,34 @@ function isAccentHue(value: string | null | undefined): value is AccentHue {
   return !!value && (ACCENT_ORDER as string[]).includes(value);
 }
 
-function readStoredHue(): AccentHue {
-  if (typeof window === "undefined") return DEFAULT_ACCENT_HUE;
+function readStoredHue(): AccentHue | null {
+  if (typeof window === "undefined") return null;
   try {
     const raw = window.localStorage.getItem(STORAGE_KEY);
     if (isAccentHue(raw)) return raw;
   } catch {
     /* ignore */
   }
-  return DEFAULT_ACCENT_HUE;
+  return null;
 }
 
 export function AccentProvider({ children }: { children: React.ReactNode }) {
   const [hue, setHueState] = useState<AccentHue>(DEFAULT_ACCENT_HUE);
   const [ready, setReady] = useState(false);
+  const [chosen, setChosen] = useState(false);
 
   useEffect(() => {
     const stored = readStoredHue();
-    setHueState(stored);
-    applyAccentToDocument(stored);
+    const initial = stored ?? DEFAULT_ACCENT_HUE;
+    setHueState(initial);
+    setChosen(stored !== null);
+    applyAccentToDocument(initial);
     setReady(true);
   }, []);
 
   const setHue = useCallback((next: AccentHue) => {
     setHueState(next);
+    setChosen(true);
     applyAccentToDocument(next);
     try {
       window.localStorage.setItem(STORAGE_KEY, next);
@@ -62,8 +68,8 @@ export function AccentProvider({ children }: { children: React.ReactNode }) {
   }, []);
 
   const value = useMemo(
-    () => ({ hue, setHue, ready }),
-    [hue, setHue, ready],
+    () => ({ hue, setHue, ready, chosen }),
+    [hue, setHue, ready, chosen],
   );
 
   return (
