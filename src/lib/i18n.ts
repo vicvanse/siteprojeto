@@ -249,7 +249,7 @@ const en: Dictionary = {
   "home.life.enter": "Sign in",
   "home.papers.label": "Publisher",
   "home.papers.body": "Texts on anything worth your attention. Just read. Or don't, whatever.",
-  "home.seal": "Keep what counts",
+  "home.seal": "Keep what matters",
   "home.free": "free",
   "home.menu": "Menu",
   "home.papers.open": "Open Papers",
