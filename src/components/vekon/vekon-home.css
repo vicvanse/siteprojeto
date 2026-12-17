@@ -1201,3 +1201,8 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
 @media (max-width:900px){
   html .vekon-home .vh-hero .vh-body-tail{background:var(--papers-accent,#151515)!important;color:#f7f7f5!important}
 }
+/* The color goes on the lines only (the mask is the drawing's dark ink),
+   painted plain; the light fill keeps its own tone. */
+@media (max-width:900px){
+  .vh-ink__tint{mix-blend-mode:normal}
+}

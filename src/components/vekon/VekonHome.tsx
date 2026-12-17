@@ -351,17 +351,18 @@ export function VekonHome() {
               <img className="vh-scene__cloud vh-scene__cloud--a" src={withBase("/vekon/cloud-a3.webp")} alt="" width={760} height={259} draggable={false} />
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="vh-scene__cloud vh-scene__cloud--b" src={withBase("/vekon/cloud-b3.webp")} alt="" width={640} height={297} draggable={false} />
-              {/* The range and the heron take the color picked in the top bar:
-                  a layer in that color, cut to the drawing, blended over it. */}
+              {/* The range and the heron take the color picked in the top bar,
+                  on their dark lines only: a layer in that color, cut to the
+                  lines (*-lines.webp, from the drawing's dark ink). */}
               <span className="vh-scene__mountains vh-ink">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
-                <span className="vh-ink__tint" style={{ ["--ink-src" as string]: `url(${withBase("/vekon/scene-mountains.webp")})` }} />
+                <span className="vh-ink__tint" style={{ ["--ink-src" as string]: `url(${withBase("/vekon/scene-mountains-lines.webp")})` }} />
               </span>
               <span className="vh-scene__heron vh-ink">
                 {/* eslint-disable-next-line @next/next/no-img-element */}
                 <img src={withBase("/vekon/scene-heron.webp")} alt="" width={600} height={584} draggable={false} />
-                <span className="vh-ink__tint" style={{ ["--ink-src" as string]: `url(${withBase("/vekon/scene-heron.webp")})` }} />
+                <span className="vh-ink__tint" style={{ ["--ink-src" as string]: `url(${withBase("/vekon/scene-heron-lines.webp")})` }} />
               </span>
             </div>
           </figure>
