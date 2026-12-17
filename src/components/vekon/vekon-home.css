@@ -1181,3 +1181,23 @@ html[data-enter] .vh-wolf{animation:vh-wolf-in .9s cubic-bezier(.22,1,.36,1) 1.3
   html .vekon-home .vh-projects-panel .vh-doors .vh-door .vh-door__body{margin:8px 0 0!important;font-family:var(--font-sans),var(--font-cjk),system-ui,sans-serif!important;
     font-style:normal!important;font-size:14px!important;line-height:1.5!important;color:#2f3138!important}
 }
+
+/* ===== Mobile (17/12/2026): no wolf at the foot; its two clouds drift in
+   the mountain scene, at the height of the sun, behind the range. The
+   heron and the range take the color picked in the top bar. ===== */
+.vh-scene__cloud{display:none}
+@media (max-width:900px){
+  .vh-scene__cloud{display:block;position:absolute;z-index:0;height:auto;pointer-events:none;-webkit-user-select:none;user-select:none;
+    opacity:.55;animation:vh-cloud-drift 32s ease-in-out infinite alternate}
+  .vh-scene__cloud--a{width:62%;right:-18%;top:58px}
+  .vh-scene__cloud--b{width:44%;left:-12%;top:118px;opacity:.45;animation-direction:alternate-reverse}
+  .vh-scene .vh-ink{display:block}
+  .vh-scene .vh-ink>img{display:block;width:100%;height:auto}
+  .vh-ink__tint{position:absolute;inset:0;pointer-events:none;background:var(--papers-accent,transparent);mix-blend-mode:color;
+    -webkit-mask:var(--ink-src) center/100% 100% no-repeat;mask:var(--ink-src) center/100% 100% no-repeat}
+}
+@media (max-width:900px) and (prefers-reduced-motion:reduce){.vh-scene__cloud{animation:none}}
+/* Mobile: "Write them down." takes the color picked in the top bar too. */
+@media (max-width:900px){
+  html .vekon-home .vh-hero .vh-body-tail{background:var(--papers-accent,#151515)!important;color:#f7f7f5!important}
+}
