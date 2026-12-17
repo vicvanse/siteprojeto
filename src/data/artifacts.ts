@@ -332,7 +332,7 @@ export const releaseArtifacts: Artifact[] = [
     version: "1.0",
     languages: ONE_EIGHTY_LANGS,
     description:
-      "Estamos o tempo todo fazendo escolhas, e ainda assim se comprometer com uma coisa às vezes parece impossível. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa quase sempre leve adiante o que se propôs, e outra quase nunca? Este livro olha para as pessoas como sistemas, sem tirar delas a escolha.",
+      "Quase todo mundo já prometeu a si mesmo escrever toda noite, ir à academia, estudar francês. O que acontece numa noite, e na seguinte, e na outra, para que uma pessoa quase sempre leve adiante o que se propôs, e outra quase nunca? Este livro olha para cada pessoa como um sistema, sem tirar dela a escolha.",
     /* The book's cover as a square; Portuguese by default, English for every other language. */
     cover: withBase("/covers/010-noites-capa-pt.png"),
     coverByLang: ONE_EIGHTY_COVERS,
