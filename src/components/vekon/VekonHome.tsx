@@ -359,22 +359,10 @@ export function VekonHome() {
               half behind an ink mountain range, a heron flying across it. */}
           <figure className="vh-mark vh-mark--m vh-scene" aria-hidden>
             <div className="vh-scene__sky">
-              {/* The ink sun in the raised disc (as in the mockup), not the Living Ring:
-                  its five frames flicker and it turns slowly, like the sun that
-                  used to sit above the projects. */}
+              {/* The ink sun in the raised disc (as in the mockup), not the Living Ring. */}
               <span className="vh-mark__disc vh-scene__sun">
-                <span className="vh-sun vh-scene__sunink" aria-hidden>
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="vh-sun__f vh-sun__f--1" src={withBase("/vekon/sun-ink-1.webp")} alt="" width={300} height={300} draggable={false} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="vh-sun__f vh-sun__f--2" src={withBase("/vekon/sun-ink-2.webp")} alt="" width={300} height={300} draggable={false} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="vh-sun__f vh-sun__f--3" src={withBase("/vekon/sun-ink-3.webp")} alt="" width={300} height={300} draggable={false} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="vh-sun__f vh-sun__f--4" src={withBase("/vekon/sun-ink-4.webp")} alt="" width={300} height={300} draggable={false} />
-                  {/* eslint-disable-next-line @next/next/no-img-element */}
-                  <img className="vh-sun__f vh-sun__f--5" src={withBase("/vekon/sun-ink-5.webp")} alt="" width={300} height={300} draggable={false} />
-                </span>
+                {/* eslint-disable-next-line @next/next/no-img-element */}
+                <img className="vh-scene__sunink" src={withBase("/vekon/sun-ink.webp")} alt="" width={300} height={300} draggable={false} />
               </span>
               {/* eslint-disable-next-line @next/next/no-img-element */}
               <img className="vh-scene__mountains" src={withBase("/vekon/scene-mountains.webp")} alt="" width={1400} height={252} draggable={false} />
