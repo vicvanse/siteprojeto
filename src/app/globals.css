@@ -4704,9 +4704,9 @@ a.owned-btn {
 
 /* Light covers (the seagull's sky) go without the dark veil; the small label
    keeps a faint outline so it stays readable. */
-.artwork--smooth .artwork__veil {
+.artwork--light .artwork__veil {
   display: none;
 }
-.artwork--smooth .artwork__code {
+.artwork--light .artwork__code {
   text-shadow: 0 0 3px rgba(0, 0, 0, 0.55);
 }
