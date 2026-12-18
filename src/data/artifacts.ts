@@ -346,7 +346,7 @@ export const releaseArtifacts: Artifact[] = [
     references: ["ref.granovetter", "ref.polya", "ref.homer", "ref.sapolsky"],
   },
   {
-    /* Public number 003. Portuguese edition only; every language gets it. */
+    /* Public number 003. Editions in Portuguese and English; every other language gets the English one. */
     id: "011",
     slug: "debaixo-dagua",
     number: "003",
@@ -359,16 +359,21 @@ export const releaseArtifacts: Artifact[] = [
     pages: 35,
     releaseDate: "18.12.26",
     version: "1.0",
-    languages: ["pt"],
+    languages: ["pt", "en"],
     description:
       "Há vidas difíceis por razões que não vão embora: uma doença, uma dívida, alguém da família que adoece junto. Este ensaio parte do que os dados dizem sobre esse peso e passa pela terapia de aceitação e compromisso, pela terapia dialética, pelo budismo Mahayana, pelo sufismo e por A Ilha, de Huxley, para pensar no que ainda se pode fazer.",
+    /* The book's cover as a square; Portuguese by default, English for every other language. */
     cover: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
+    coverByLang: {
+      pt: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
+      en: withBase("/covers/011-underwater-capa-en.png"),
+    },
     smoothCover: true,
     paperCover: true,
     /* No avatar: the cover's own seal sits bottom right, where the avatar would go. */
     downloads: {
       pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=1"),
-      en: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=1"),
+      en: withBase("/downloads/underwater-003-en.pdf?v=1"),
     },
   },
 ];
