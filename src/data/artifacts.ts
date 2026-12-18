@@ -377,7 +377,7 @@ export const releaseArtifacts: Artifact[] = [
     languages: UNDERWATER_LANGS,
     pagesByLang: UNDERWATER_PAGES,
     description:
-      "Há vidas difíceis por razões que não vão embora: uma doença, uma dívida, alguém da família que adoece junto. Este ensaio parte do que os dados dizem sobre esse peso e passa pela terapia de aceitação e compromisso, pela terapia dialética, pelo budismo Mahayana, pelo sufismo e por A Ilha, de Huxley, para pensar no que ainda se pode fazer.",
+      "Há vidas difíceis por razões que não vão embora: uma doença, uma dívida, alguém da família que adoece junto. A pergunta aqui não é como ser feliz, mas o que fazer com uma vida que vai continuar difícil.",
     /* The book's cover as a square; Portuguese by default, English for every other language. */
     cover: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
     coverByLang: UNDERWATER_COVERS,
