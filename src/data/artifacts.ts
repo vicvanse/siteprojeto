@@ -128,6 +128,21 @@ export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
   en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=14"),
 };
 
+/** Object 003 (internal 011): a 35-page book, in Portuguese and English. */
+export const UNDERWATER_LANGS: ArtifactLang[] = ["pt", "en"];
+
+export const UNDERWATER_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 35, en: 35 };
+
+export const UNDERWATER_COVERS: Partial<Record<ArtifactLang, string>> = {
+  pt: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
+  en: withBase("/covers/011-underwater-capa-en.png"),
+};
+
+export const UNDERWATER_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
+  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=1"),
+  en: withBase("/downloads/underwater-003-en.pdf?v=1"),
+};
+
 export const featuredArtifact: Artifact = {
   id: "001",
   slug: "youre-not-depressed",
@@ -359,22 +374,20 @@ export const releaseArtifacts: Artifact[] = [
     pages: 35,
     releaseDate: "18.12.26",
     version: "1.0",
-    languages: ["pt", "en"],
+    languages: UNDERWATER_LANGS,
+    pagesByLang: UNDERWATER_PAGES,
     description:
       "Há vidas difíceis por razões que não vão embora: uma doença, uma dívida, alguém da família que adoece junto. Este ensaio parte do que os dados dizem sobre esse peso e passa pela terapia de aceitação e compromisso, pela terapia dialética, pelo budismo Mahayana, pelo sufismo e por A Ilha, de Huxley, para pensar no que ainda se pode fazer.",
     /* The book's cover as a square; Portuguese by default, English for every other language. */
     cover: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
-    coverByLang: {
-      pt: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
-      en: withBase("/covers/011-underwater-capa-en.png"),
-    },
+    coverByLang: UNDERWATER_COVERS,
     smoothCover: true,
     paperCover: true,
     /* No avatar: the cover's own seal sits bottom right, where the avatar would go. */
-    downloads: {
-      pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=1"),
-      en: withBase("/downloads/underwater-003-en.pdf?v=1"),
-    },
+    downloads: UNDERWATER_DOWNLOADS,
+    edition: withBase("/edition/003"),
+    themes: ["theme.acceptance", "theme.suffering", "theme.compassion", "theme.attention"],
+    references: ["ref.huxley", "ref.linehan", "ref.hayes", "ref.shantideva", "ref.ghazali"],
   },
 ];
 
