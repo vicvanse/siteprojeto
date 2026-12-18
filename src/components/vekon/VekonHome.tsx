@@ -34,7 +34,7 @@ function bars(seed: string) {
   return out;
 }
 
-function Barcode({ seed, label }: { seed: string; label: string }) {
+function Barcode({ seed, label }: { seed: string; label?: string }) {
   return (
     <div className="vh-code" aria-hidden>
       <svg width="120" height="20" fill="currentColor">
@@ -42,7 +42,7 @@ function Barcode({ seed, label }: { seed: string; label: string }) {
           <rect key={b.x} x={b.x} width={b.w} height={20} />
         ))}
       </svg>
-      <span>{label}</span>
+      {label ? <span>{label}</span> : null}
     </div>
   );
 }
@@ -329,7 +329,7 @@ export function VekonHome() {
       <section className="vh-hero" aria-labelledby="vh-title" style={{ ["--i" as string]: 1 }}>
         <div className="vh-hero__top" aria-hidden>
           <span className="vh-pill">INDEX / 000</span>
-          <Barcode seed="vekon-000" label="VKN-000 · 2026" />
+          <Barcode seed="vekon-000" />
         </div>
         <div className="vh-hero__grid">
           <div className="vh-hero__text">
