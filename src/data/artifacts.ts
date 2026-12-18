@@ -345,6 +345,32 @@ export const releaseArtifacts: Artifact[] = [
     themes: ["theme.habit", "theme.choice", "theme.freeWill", "theme.systems"],
     references: ["ref.granovetter", "ref.polya", "ref.homer", "ref.sapolsky"],
   },
+  {
+    /* Public number 003. Portuguese edition only; every language gets it. */
+    id: "011",
+    slug: "debaixo-dagua",
+    number: "003",
+    title: "DEBAIXO D'ÁGUA",
+    subtitle: "O QUE NINGUÉM VÊ, E O QUE SE PODE FAZER COM ISSO",
+    type: "booklet",
+    kind: "essay",
+    status: "free",
+    format: "PDF",
+    pages: 35,
+    releaseDate: "18.12.26",
+    version: "1.0",
+    languages: ["pt"],
+    description:
+      "Há vidas difíceis por razões que não vão embora: uma doença, uma dívida, alguém da família que adoece junto. Este ensaio parte do que os dados dizem sobre esse peso e passa pela terapia de aceitação e compromisso, pela terapia dialética, pelo budismo Mahayana, pelo sufismo e por A Ilha, de Huxley, para pensar no que ainda se pode fazer.",
+    cover: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
+    smoothCover: true,
+    paperCover: true,
+    /* No avatar: the cover's own seal sits bottom right, where the avatar would go. */
+    downloads: {
+      pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=1"),
+      en: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=1"),
+    },
+  },
 ];
 
 /** Banner / asset extras — not publications; counted separately. */
@@ -400,7 +426,7 @@ export const extraArtifacts: Artifact[] = [
  * Objects that are live on the site. The others stay defined here (and in git)
  * so they can come back by adding their id.
  */
-const PUBLISHED_IDS = new Set(["009", "010"]);
+const PUBLISHED_IDS = new Set(["009", "010", "011"]);
 const PUBLISHED_EXTRAS = new Set(["b004"]);
 
 /** Publications shown in Gallery / Releases. */
