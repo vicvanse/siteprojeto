@@ -82,6 +82,27 @@ function TodayLine() {
   );
 }
 
+/** Today as a day of the year, e.g. "352/365 · 2026" (366 in leap years).
+ *  Worked out after load, in the visitor's time zone, so the server never
+ *  prints the wrong day; empty until then. */
+function useDayOfYearLabel() {
+  const [label, setLabel] = useState("");
+  useEffect(() => {
+    const update = () => {
+      const now = new Date();
+      const y = now.getFullYear();
+      const today = new Date(y, now.getMonth(), now.getDate());
+      const day = Math.round((today.getTime() - new Date(y, 0, 1).getTime()) / 86_400_000) + 1;
+      const total = new Date(y, 1, 29).getMonth() === 1 ? 366 : 365;
+      setLabel(`${day}/${total} · ${y}`);
+    };
+    update();
+    const id = window.setInterval(update, 60_000);
+    return () => window.clearInterval(id);
+  }, []);
+  return label;
+}
+
 /** Arriving at Papers or the Life landing from here plays the Living Ring entrance. */
 function markDoor() {
   try {
@@ -290,6 +311,7 @@ export function VekonHome() {
   const { t, language: lang } = useLanguage();
   useScrollReveal();
   const doorColors = useDoorColors();
+  const dayOfYear = useDayOfYearLabel();
   /* The color picked in Papers (same site, so the same saved choice). */
   const { hue, ready: accentReady } = useHomeAccent();
   const papersAccent = accentReady ? ACCENT_PALETTES[hue] : null;
@@ -329,7 +351,7 @@ export function VekonHome() {
       <section className="vh-hero" aria-labelledby="vh-title" style={{ ["--i" as string]: 1 }}>
         <div className="vh-hero__top" aria-hidden>
           <span className="vh-pill">INDEX / 000</span>
-          <Barcode seed="vekon-000" label="VKN-000 · 2026" />
+          <Barcode seed="vekon-000" label={dayOfYear} />
         </div>
         <div className="vh-hero__grid">
           <div className="vh-hero__text">
