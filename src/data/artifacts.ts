@@ -134,13 +134,13 @@ export const UNDERWATER_LANGS: ArtifactLang[] = ["pt", "en"];
 export const UNDERWATER_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 41, en: 42 };
 
 export const UNDERWATER_COVERS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
-  en: withBase("/covers/011-underwater-capa-en.png"),
+  pt: withBase("/covers/011-debaixo-dagua-capa-pt.png?v=2"),
+  en: withBase("/covers/011-underwater-capa-en.png?v=2"),
 };
 
 export const UNDERWATER_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=6"),
-  en: withBase("/downloads/underwater-003-en.pdf?v=6"),
+  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=7"),
+  en: withBase("/downloads/underwater-003-en.pdf?v=7"),
 };
 
 export const featuredArtifact: Artifact = {
@@ -379,7 +379,7 @@ export const releaseArtifacts: Artifact[] = [
     description:
       "Há vidas difíceis por razões que não vão embora: uma doença, uma dívida, alguém da família que adoece junto. A pergunta aqui não é como ser feliz, mas o que fazer com uma vida que vai continuar difícil.",
     /* The book's cover as a square; Portuguese by default, English for every other language. */
-    cover: withBase("/covers/011-debaixo-dagua-capa-pt.png"),
+    cover: withBase("/covers/011-debaixo-dagua-capa-pt.png?v=2"),
     coverByLang: UNDERWATER_COVERS,
     smoothCover: true,
     paperCover: true,
