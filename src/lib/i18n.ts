@@ -279,7 +279,7 @@ const en: Dictionary = {
   "desc.011": "Some lives are hard for reasons that won't go away: an illness, a debt, someone in the family who falls ill and takes the rest down too. The question here is not how to be happy, but what to do with a life that will go on being hard.",
   "subtitle.010": "PEOPLE AND CHOICE AS SYSTEMS",
   "title.010": "180 NIGHTS",
-  "desc.010": "Almost everyone has promised themselves to write every night, go to the gym, study French. What happens on one night, and the next, and the one after that, so that one person almost always follows through on what they set out to do, and another almost never? This book looks at each person as a system, without taking choice away from them.",
+  "desc.010": "Almost everyone has promised themselves to write every night, go to the gym, learn a language. What happens on one night, and the next, and the one after that, so that one person almost always follows through on what they set out to do, and another almost never? This book looks at each person as a system, without taking choice away from them.",
   "theme.habit": "Habit",
   "theme.freeWill": "Free will",
   "theme.systems": "Systems",
