@@ -5,6 +5,7 @@ import type { Artifact, ArtifactLang } from "@/data/artifacts";
 import {
   formatPrice,
   hasManifestation,
+  isComingSoon,
   relatedBanner,
 } from "@/data/artifacts";
 import { useAccess } from "@/components/AccessProvider";
@@ -56,11 +57,14 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
       : undefined;
   const pageCount =
     artifact.pagesByLang?.[language as ArtifactLang] ?? artifact.pagesByLang?.en ?? artifact.pages ?? 0;
-  const plaques = [
-    `PDF`,
-    `${String(pageCount).padStart(2, "0")} ${t("pages")}`,
-    artifact.releaseDate ?? "—",
-  ];
+  const soon = isComingSoon(artifact);
+  const plaques = soon
+    ? [`PDF`, t("soon")]
+    : [
+        `PDF`,
+        `${String(pageCount).padStart(2, "0")} ${t("pages")}`,
+        artifact.releaseDate ?? "—",
+      ];
 
   useLayoutEffect(() => {
     const el = titleRef.current;
@@ -127,9 +131,9 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
               ) : null}
               <div className="object-stack__acquire">
                 <span className="price-chip">
-                  {artifact.status === "free" ? t("free") : formatPrice(artifact)}
+                  {soon ? t("soon") : artifact.status === "free" ? t("free") : formatPrice(artifact)}
                 </span>
-                {freeDownload ? (
+                {soon ? null : freeDownload ? (
                   <a
                     className="read-btn"
                     href={freeDownload}
@@ -152,7 +156,7 @@ export function FeaturedObject({ artifact, variant = "default" }: Props) {
                     {t("get")}
                   </button>
                 )}
-                {artifact.edition ? (
+                {soon ? null : artifact.edition ? (
                   <a className="get-btn" href={artifact.edition}>
                     {t("read")}
                   </a>

@@ -389,6 +389,24 @@ export const releaseArtifacts: Artifact[] = [
     themes: ["theme.acceptance", "theme.suffering", "theme.compassion", "theme.attention"],
     references: ["ref.huxley", "ref.linehan", "ref.hayes", "ref.shantideva", "ref.ghazali"],
   },
+  {
+    /* Public number 004. Coming soon: cover, title and description only. */
+    id: "012",
+    slug: "comportamento-como-sistema",
+    number: "004",
+    title: "COMPORTAMENTO COMO SISTEMA",
+    type: "booklet",
+    kind: "essay",
+    status: "incubating",
+    format: "PDF",
+    languages: ["pt"],
+    description:
+      "Uma partida de xadrez é um sistema fechado: as peças, as casas e as regras estão escritas, e cada lance muda a posição. Fora do tabuleiro, nada disso vem dado. Este livro parte do xadrez para perguntar como descrever o sistema em que um comportamento acontece, e o que muda quando se sabe em que posição se está.",
+    cover: withBase("/covers/012-comportamento-capa-pt.png"),
+    smoothCover: true,
+    paperCover: true,
+    /* No avatar: the cover's own seal sits bottom right, where the avatar would go. */
+  },
 ];
 
 /** Banner / asset extras — not publications; counted separately. */
@@ -444,7 +462,7 @@ export const extraArtifacts: Artifact[] = [
  * Objects that are live on the site. The others stay defined here (and in git)
  * so they can come back by adding their id.
  */
-const PUBLISHED_IDS = new Set(["009", "010", "011"]);
+const PUBLISHED_IDS = new Set(["009", "010", "011", "012"]);
 const PUBLISHED_EXTRAS = new Set(["b004"]);
 
 /** Publications shown in Gallery / Releases. */
@@ -460,6 +478,11 @@ export const collectibleArtifacts: Artifact[] = [
   ...catalogArtifacts,
   ...publishedExtras,
 ];
+
+/** Announced, not out yet: no download, no edition, no buttons. */
+export function isComingSoon(artifact: Artifact) {
+  return artifact.status === "incubating";
+}
 
 export function isPublication(artifact: Artifact) {
   return artifact.kind !== "extra";
@@ -501,18 +524,19 @@ export function relatedPublication(
   return publications.find((p) => p.relatedBannerId === banner.id);
 }
 
-/** Highest object number — default featured on open. */
+/** Highest object number that can be read — default featured on open. Coming-soon objects are skipped. */
 export function latestArtifact(
   artifacts: Artifact[] = catalogArtifacts,
 ): Artifact {
-  return [...artifacts].sort((a, b) =>
+  const ready = artifacts.filter((a) => a.status !== "incubating");
+  return [...(ready.length ? ready : artifacts)].sort((a, b) =>
     b.number.localeCompare(a.number, undefined, { numeric: true }),
   )[0]!;
 }
 
 export function formatPrice(artifact: Artifact) {
   if (artifact.status === "free") return "FREE";
-  if (artifact.status === "incubating") return "—";
+  if (artifact.status === "incubating") return "SOON";
   if (artifact.price == null) return "—";
   if ((artifact.currency ?? "BRL") === "BRL") return `R$ ${artifact.price}`;
   return `US$ ${artifact.price.toFixed(2)}`;

@@ -46,7 +46,11 @@ export function ReleasesStrip({ artifacts, activeId, onSelect }: Props) {
         {ordered.map((artifact) => {
           const active = artifact.id === activeId;
           const price =
-            artifact.status === "free" ? t("free") : formatPrice(artifact);
+            artifact.status === "incubating"
+              ? t("soon")
+              : artifact.status === "free"
+                ? t("free")
+                : formatPrice(artifact);
           return (
             <li key={artifact.id} className="release-slot">
               <button
