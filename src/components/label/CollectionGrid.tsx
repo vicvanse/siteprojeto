@@ -296,9 +296,11 @@ export function CollectionGrid({
                         <span className="shelf-card__kind">
                           {held
                             ? t(kindKey(artifact.kind)).toUpperCase()
-                            : artifact.status === "free"
-                              ? t("free")
-                              : formatPrice(artifact)}
+                            : artifact.status === "incubating"
+                              ? t("soon")
+                              : artifact.status === "free"
+                                ? t("free")
+                                : formatPrice(artifact)}
                         </span>
                       </span>
                       {held ? null : (
