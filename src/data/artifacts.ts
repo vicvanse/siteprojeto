@@ -128,10 +128,10 @@ export const ONE_EIGHTY_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
   en: withBase("/downloads/one-hundred-and-eighty-nights-002-en.pdf?v=14"),
 };
 
-/** Object 003 (internal 011): a 42-page book, in Portuguese and English. */
+/** Object 003 (internal 011): a 60-page book (61 in English), in Portuguese and English. */
 export const UNDERWATER_LANGS: ArtifactLang[] = ["pt", "en"];
 
-export const UNDERWATER_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 42, en: 42 };
+export const UNDERWATER_PAGES: Partial<Record<ArtifactLang, number>> = { pt: 60, en: 61 };
 
 export const UNDERWATER_COVERS: Partial<Record<ArtifactLang, string>> = {
   pt: withBase("/covers/011-debaixo-dagua-capa-pt.png?v=2"),
@@ -139,8 +139,8 @@ export const UNDERWATER_COVERS: Partial<Record<ArtifactLang, string>> = {
 };
 
 export const UNDERWATER_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=9"),
-  en: withBase("/downloads/underwater-003-en.pdf?v=9"),
+  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=10"),
+  en: withBase("/downloads/underwater-003-en.pdf?v=10"),
 };
 
 export const featuredArtifact: Artifact = {
@@ -371,9 +371,9 @@ export const releaseArtifacts: Artifact[] = [
     kind: "essay",
     status: "free",
     format: "PDF",
-    pages: 42,
+    pages: 60,
     releaseDate: "18.12.26",
-    version: "1.2",
+    version: "1.3",
     languages: UNDERWATER_LANGS,
     pagesByLang: UNDERWATER_PAGES,
     description:
