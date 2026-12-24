@@ -49,8 +49,10 @@ export function LivingDial() {
   useEffect(() => {
     const el = svg.current;
     if (!el) return;
-    /* Smaller windows show the card instead (vekon-card.css). */
-    const wide = window.matchMedia("(min-width: 1200px) and (min-height: 720px)");
+    /* The page holds two dials (desktop and compact home) and shows one of
+       them, or neither on phones: only the one on screen runs. */
+    const shown = () => el.getClientRects().length > 0;
+    let running = false;
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lines = Array.from(el.querySelectorAll("line"));
     let angle = START;
@@ -113,20 +115,23 @@ export function LivingDial() {
     };
 
     const sync = () => {
+      const run = shown() && !still.matches;
+      if (run === running) return;
+      running = run;
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
       last = 0;
-      if (!wide.matches || still.matches) return;
+      if (!run) return;
       window.addEventListener("pointermove", onMove, { passive: true });
       frame = requestAnimationFrame(tick);
     };
     sync();
-    wide.addEventListener("change", sync);
+    window.addEventListener("resize", sync);
     still.addEventListener("change", sync);
     return () => {
       cancelAnimationFrame(frame);
       window.removeEventListener("pointermove", onMove);
-      wide.removeEventListener("change", sync);
+      window.removeEventListener("resize", sync);
       still.removeEventListener("change", sync);
     };
   }, []);

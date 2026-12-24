@@ -7,7 +7,7 @@ import { withBase } from "@/lib/base-path";
 import { ACCENT_PALETTES, ACCENT_ORDER, applyAccentToDocument, type AccentHue } from "@/lib/accent";
 import { LivingRingMark } from "@/components/label/LivingRingMark";
 import { LivingDial } from "@/components/vekon/LivingDial";
-import { VekonCard } from "@/components/vekon/VekonCard";
+import { VekonCompact } from "@/components/vekon/VekonCompact";
 import { useAccent } from "@/components/AccentProvider";
 import "./vekon-home.css";
 
@@ -330,7 +330,12 @@ export function VekonHome() {
       }
     >
       {/* Small laptops and tablets: shown instead of everything below. */}
-      <VekonCard date={<TodayLine />} color={<ColorDot />} lang={<LangSelect />} dayOfYear={dayOfYear} onDoor={markDoor} />
+      <VekonCompact
+        date={<TodayLine />}
+        lang={<LangSelect />}
+        code={<Barcode seed="vekon-000" label={dayOfYear} />}
+        onDoor={markDoor}
+      />
 
       <header className="vh-bar">
         {/* Mobile: the language as a circle in the top-left corner */}

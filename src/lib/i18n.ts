@@ -154,6 +154,7 @@ export type MessageKey =
   | "home.papers.body"
   | "home.seal"
   | "home.free"
+  | "home.open"
   | "home.menu"
   | "home.papers.open"
   | "home.films.label"
@@ -266,6 +267,7 @@ const en: Dictionary = {
   "home.papers.body": "Texts on anything worth your attention. Just read. Or don't, whatever.",
   "home.seal": "Keep what matters",
   "home.free": "free",
+  "home.open": "Open",
   "home.menu": "Menu",
   "home.papers.open": "Open Papers",
   "home.films.label": "Short films",
@@ -439,6 +441,7 @@ const pt: Dictionary = {
   "home.papers.body": "Textos sobre qualquer coisa que valha a atenção. Só lê. Ou não, tanto faz.",
   "home.seal": "Guarde o que conta",
   "home.free": "grátis",
+  "home.open": "Abrir",
   "home.menu": "Cardápio",
   "home.papers.open": "Abrir o Papers",
   "home.films.label": "Vídeos curtos",
@@ -654,6 +657,7 @@ const es: Dictionary = {
   "home.papers.body": "Textos sobre cualquier cosa que valga la atención. Solo lee. O no, da igual.",
   "home.seal": "Guarda lo que cuenta",
   "home.free": "gratis",
+  "home.open": "Abrir",
   "home.menu": "Carta",
   "home.papers.open": "Abrir Papers",
   "home.films.label": "Videos breves",
@@ -826,6 +830,7 @@ const de: Dictionary = {
   "home.papers.body": "Texte über alles, was die Aufmerksamkeit wert ist. Lies einfach. Oder nicht, ist auch egal.",
   "home.seal": "Behalte, was zählt",
   "home.free": "gratis",
+  "home.open": "Öffnen",
   "home.menu": "Karte",
   "home.papers.open": "Papers öffnen",
   "home.films.label": "Kurzfilme",
@@ -998,6 +1003,7 @@ const fr: Dictionary = {
   "home.papers.body": "Des textes sur tout ce qui vaut l'attention. Lis, c'est tout. Ou pas, peu importe.",
   "home.seal": "Garde ce qui compte",
   "home.free": "gratuit",
+  "home.open": "Ouvrir",
   "home.menu": "Carte",
   "home.papers.open": "Ouvrir Papers",
   "home.films.label": "Courts métrages",
@@ -1170,6 +1176,7 @@ const it: Dictionary = {
   "home.papers.body": "Testi su qualsiasi cosa valga l'attenzione. Leggi e basta. O no, fa lo stesso.",
   "home.seal": "Tieni ciò che conta",
   "home.free": "gratis",
+  "home.open": "Apri",
   "home.menu": "Menù",
   "home.papers.open": "Apri Papers",
   "home.films.label": "Cortometraggi",
@@ -1342,6 +1349,7 @@ const ja: Dictionary = {
   "home.papers.body": "注目に値するものなら、なんでも書いた文章。とにかく読んで。読まなくても、別にいい。",
   "home.seal": "大切なものを残そう",
   "home.free": "無料",
+  "home.open": "開く",
   "home.menu": "メニュー",
   "home.papers.open": "Papers を開く",
   "home.films.label": "短編映像",
@@ -1514,6 +1522,7 @@ const ko: Dictionary = {
   "home.papers.body": "주목할 만한 것이라면 무엇이든 다룬 글. 그냥 읽어요. 아니면 말고요.",
   "home.seal": "소중한 것을 간직하세요",
   "home.free": "무료",
+  "home.open": "열기",
   "home.menu": "메뉴",
   "home.papers.open": "Papers 열기",
   "home.films.label": "단편 영상",
@@ -1686,6 +1695,7 @@ const zhCN: Dictionary = {
   "home.papers.body": "关于任何值得关注之事的文字。读就是了。不读也无所谓。",
   "home.seal": "留住重要的",
   "home.free": "免费",
+  "home.open": "打开",
   "home.menu": "菜单",
   "home.papers.open": "打开 Papers",
   "home.films.label": "短片",
@@ -1858,6 +1868,7 @@ const zhTW: Dictionary = {
   "home.papers.body": "關於任何值得關注之事的文字。讀就是了。不讀也無所謂。",
   "home.seal": "留住重要的",
   "home.free": "免費",
+  "home.open": "打開",
   "home.menu": "菜單",
   "home.papers.open": "開啟 Papers",
   "home.films.label": "短片",
