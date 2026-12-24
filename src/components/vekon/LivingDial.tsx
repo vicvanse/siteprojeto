@@ -49,7 +49,8 @@ export function LivingDial() {
   useEffect(() => {
     const el = svg.current;
     if (!el) return;
-    const wide = window.matchMedia("(min-width: 901px)");
+    /* Smaller windows show the card instead (vekon-card.css). */
+    const wide = window.matchMedia("(min-width: 1200px) and (min-height: 720px)");
     const still = window.matchMedia("(prefers-reduced-motion: reduce)");
     const lines = Array.from(el.querySelectorAll("line"));
     let angle = START;
