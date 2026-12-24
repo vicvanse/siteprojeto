@@ -139,8 +139,8 @@ export const UNDERWATER_COVERS: Partial<Record<ArtifactLang, string>> = {
 };
 
 export const UNDERWATER_DOWNLOADS: Partial<Record<ArtifactLang, string>> = {
-  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=14"),
-  en: withBase("/downloads/underwater-003-en.pdf?v=14"),
+  pt: withBase("/downloads/debaixo-dagua-003-pt.pdf?v=15"),
+  en: withBase("/downloads/underwater-003-en.pdf?v=15"),
 };
 
 export const featuredArtifact: Artifact = {
